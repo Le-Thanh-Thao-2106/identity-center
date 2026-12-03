@@ -1,5 +1,6 @@
-const catalog = document.getElementById("appCatalog");
 const hubMessage = document.getElementById("hubMessage");
+const loginLink = document.getElementById("loginLink");
+const portalAccount = document.getElementById("portalAccount");
 const logoutButton = document.getElementById("logoutButton");
 const openBreastCare = document.getElementById("openBreastCare");
 const consent = document.getElementById("appConsent");
@@ -12,21 +13,15 @@ function showHubMessage(message, error = false) {
     hubMessage.dataset.error = String(error);
 }
 
-function launchParams() {
-    const params = new URLSearchParams(location.search);
-    const app = params.get("app");
-    const state = params.get("state");
-    const codeChallenge = params.get("code_challenge");
-
-    if (app !== "breastcare" || !HANDOFF_VALUE.test(state) || !HANDOFF_VALUE.test(codeChallenge)) {
-        return null;
-    }
-
-    return { app, state, codeChallenge };
-}
-
 function clearLaunch() {
     history.replaceState(null, "", "/");
+}
+
+function showGuest() {
+    portalAccount.hidden = true;
+    logoutButton.hidden = true;
+    loginLink.hidden = false;
+    openBreastCare.textContent = "Mở BreastCare";
 }
 
 function showPortalProfile(profile) {
@@ -34,16 +29,23 @@ function showPortalProfile(profile) {
     document.getElementById("accountName").textContent = name;
     document.getElementById("accountAvatar").textContent =
         Array.from(name)[0].toLocaleUpperCase("vi");
-    catalog.hidden = false;
+    portalAccount.hidden = false;
     logoutButton.hidden = false;
+    loginLink.hidden = true;
     openBreastCare.textContent =
         profile.permissions?.breastcare === false ? "Cấp quyền để mở BreastCare" : "Mở BreastCare";
 }
 
 function showPortalError(error) {
     if (error.status === 401) {
+        const attempt = breastCareHandoff();
         void endPortalSession();
-        location.replace("/login.html");
+        if (attempt) {
+            location.replace(`/login.html${handoffQuery(attempt)}`);
+        } else {
+            showGuest();
+            showHubMessage("Phiên đã hết hạn. Bạn có thể đăng nhập lại để mở BreastCare.");
+        }
         return;
     }
 
@@ -66,7 +68,7 @@ async function finishLaunch(attempt, decision) {
     const token = portalToken();
     launchPending = true;
     consentButtons.forEach((button) => (button.disabled = true));
-    openBreastCare.disabled = true;
+    openBreastCare.setAttribute("aria-disabled", "true");
     document.getElementById("consentError").hidden = true;
     if (!consent.open) showHubMessage("Đang mở BreastCare…");
 
@@ -119,27 +121,26 @@ async function finishLaunch(attempt, decision) {
     } finally {
         launchPending = false;
         consentButtons.forEach((button) => (button.disabled = false));
-        openBreastCare.disabled = false;
+        openBreastCare.removeAttribute("aria-disabled");
     }
 }
 
 async function showPortal() {
     const token = portalToken();
+    const attempt = breastCareHandoff();
     if (!token) {
-        location.replace("/login.html");
+        if (attempt) location.replace(`/login.html${handoffQuery(attempt)}`);
         return;
     }
 
-    const attempt = launchParams();
     if (attempt) {
         const cached = readPortalProfile();
         if (cached) showPortalProfile(cached);
         await finishLaunch(attempt);
         return;
     }
-    if (location.search) clearLaunch();
-
     try {
+        if (!readPortalProfile()) showHubMessage("Đang xác minh phiên…");
         const profile = readPortalProfile() || (await portalRequest("portal/profile", { token }));
         if (token !== portalToken()) return;
         if (!readPortalProfile()) savePortalProfile(profile, token);
@@ -150,19 +151,20 @@ async function showPortal() {
     }
 }
 
-openBreastCare.addEventListener("click", () => {
-    openBreastCare.disabled = true;
-    location.replace(`${BREASTCARE_WEB}/launch.html`);
+openBreastCare.addEventListener("click", (event) => {
+    if (launchPending) event.preventDefault();
 });
 logoutButton.addEventListener("click", async () => {
     logoutButton.disabled = true;
-    catalog.hidden = true;
     showHubMessage("Đang đăng xuất…");
     await endPortalSession();
-    location.replace("/login.html");
+    showGuest();
+    showHubMessage("Bạn đã đăng xuất.");
+    logoutButton.disabled = false;
+    loginLink.focus();
 });
 consentButtons.forEach((button) => {
-    button.addEventListener("click", () => finishLaunch(launchParams(), button.dataset.decision));
+    button.addEventListener("click", () => finishLaunch(breastCareHandoff(), button.dataset.decision));
 });
 consent.addEventListener("cancel", (event) => {
     if (launchPending) {

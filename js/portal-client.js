@@ -6,6 +6,26 @@ const PORTAL_REQUEST_TIMEOUT_MS = 65000;
 const PORTAL_PROFILE_MAX_AGE_MS = 5 * 60 * 1000;
 const HANDOFF_VALUE = /^[A-Za-z0-9_-]{43}$/;
 
+function breastCareHandoff() {
+    const params = new URLSearchParams(location.search);
+    const app = params.get("app");
+    const state = params.get("state");
+    const codeChallenge = params.get("code_challenge");
+    if (app !== "breastcare" || !HANDOFF_VALUE.test(state) || !HANDOFF_VALUE.test(codeChallenge)) {
+        return null;
+    }
+    return { app, state, codeChallenge };
+}
+
+function handoffQuery(attempt) {
+    if (!attempt) return "";
+    return `?${new URLSearchParams({
+        app: attempt.app,
+        state: attempt.state,
+        code_challenge: attempt.codeChallenge,
+    })}`;
+}
+
 function portalToken() {
     return sessionStorage.getItem(PORTAL_SESSION_KEY);
 }

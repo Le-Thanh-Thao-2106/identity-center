@@ -4,88 +4,152 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="referrer" content="no-referrer" />
-        <title>Ứng dụng | Identity Center</title>
+        <meta name="description" content="Danh mục đồ án DA1–DA4 của Lê Thanh Thảo và cổng đăng nhập Identity Center." />
+        <title>Lê Thanh Thảo | Cổng đồ án</title>
         <link rel="stylesheet" href="/css/portal.css?v=portal-1" />
+        <link rel="stylesheet" href="/css/projects.css?v=projects-2" />
+        <script src="/js/portal-client.js?v=projects-1" defer></script>
+        <script src="/js/hub.js?v=projects-1" defer></script>
     </head>
-    <body class="identity-site">
-        <main class="identity-shell">
-            <header class="identity-topbar">
-                <div class="identity-brand">
-                    <span class="identity-mark" aria-hidden="true">◉</span>
-                    <div>
-                        <strong>Identity Center</strong>
-                        <small>Không gian ứng dụng</small>
-                    </div>
-                </div>
-
-                <button id="logoutButton" class="identity-action quiet" type="button" hidden>
-                    Đăng xuất
-                </button>
-            </header>
-
-            <section class="identity-hub" aria-labelledby="appsHeading">
-                <div class="identity-hub-heading">
-                    <div>
-                        <h2 id="appsHeading">Ứng dụng của bạn</h2>
-                        <p>Chọn ứng dụng để tiếp tục.</p>
-                    </div>
-                    <span class="identity-account">
+    <body class="identity-site project-site">
+        <a class="skip-link" href="#main">Đến nội dung chính</a>
+        <header class="project-header">
+            <div class="project-frame project-nav">
+                <a class="project-brand" href="/">
+                    <span class="brand-monogram" aria-hidden="true">LT</span>
+                    <span>Thanh Thảo<span class="brand-caption">Cổng đồ án</span></span>
+                </a>
+                <nav aria-label="Điều hướng chính">
+                    <a href="#projects">Đồ án</a>
+                    <a href="#about">Giới thiệu</a>
+                </nav>
+                <div class="project-account">
+                    <a id="loginLink" class="project-button project-button-outline" href="/login.html">Đăng nhập</a>
+                    <span id="portalAccount" class="identity-account" hidden>
                         <span id="accountAvatar" aria-hidden="true"></span>
                         <strong id="accountName"></strong>
                     </span>
+                    <button id="logoutButton" class="project-button project-button-outline" type="button" hidden>Đăng xuất</button>
                 </div>
-                <p id="hubMessage" class="identity-message" role="status">Đang xác minh phiên…</p>
-                <div id="appCatalog" class="identity-catalog" hidden>
-                    <article class="identity-app-card">
-                        <div class="identity-app-graphic" aria-hidden="true"><span>✚</span></div>
-                        <div class="identity-app-details">
-                            <h3>BreastCare SVM</h3>
-                            <p>Phân tích dữ liệu tế bào học với mô hình SVM.</p>
-                            <button
-                                id="openBreastCare"
-                                class="identity-action primary"
-                                type="button"
-                            >
-                                Mở BreastCare
-                            </button>
-                        </div>
+            </div>
+        </header>
+
+        <main id="main">
+            <section class="project-hero" aria-labelledby="pageHeading">
+                <div class="project-frame project-hero-layout">
+                    <div>
+                        <p class="project-kicker">Danh mục cá nhân · DA1–DA4</p>
+                        <h1 id="pageHeading">Lê Thanh Thảo</h1>
+                        <p class="project-intro">Các đồ án của mình về phát triển ứng dụng và đưa mô hình học máy vào sử dụng trên web.</p>
+                        <a class="project-button project-button-solid" href="#projects">Khám phá đồ án</a>
+                    </div>
+                    <div class="project-portrait">
+                        <img src="/images/thanh-thao.webp" alt="Chân dung Lê Thanh Thảo" />
+                    </div>
+                </div>
+            </section>
+
+            <section id="projects" class="project-frame project-section" aria-labelledby="projectsHeading">
+                <header class="project-section-heading">
+                    <h2 id="projectsHeading">Đồ án</h2>
+                    <p>Chọn một đồ án để tìm hiểu hoặc mở ứng dụng.</p>
+                </header>
+                <p id="hubMessage" class="identity-message project-status" role="status" hidden></p>
+                <!-- Khi có ứng dụng, điền tên, mô tả và thay trạng thái bằng liên kết HTTPS đã xác minh. -->
+                <div class="project-grid">
+                    <article class="project-card">
+                        <span class="project-code">DA1</span>
+                        <h3>Đồ án 1</h3>
+                        <p>Thông tin và ứng dụng sẽ được bổ sung.</p>
+                    </article>
+                    <article class="project-card project-card-featured">
+                        <span class="project-code">DA2</span>
+                        <h3>BreastCare SVM</h3>
+                        <p>Phân loại mẫu WDBC bằng SVM. Hỗ trợ phân tích một mẫu, tải tệp nhiều mẫu và so sánh bốn kernel.</p>
+                        <a id="openBreastCare" class="project-button project-button-solid" href="https://breast-cancer-da2.onrender.com/launch.html">Mở BreastCare</a>
+                    </article>
+                    <article class="project-card">
+                        <span class="project-code">DA3</span>
+                        <h3>Đồ án 3</h3>
+                        <p>Thông tin và ứng dụng sẽ được bổ sung.</p>
+                    </article>
+                    <article class="project-card">
+                        <span class="project-code">DA4</span>
+                        <h3>Đồ án 4</h3>
+                        <p>Thông tin và ứng dụng sẽ được bổ sung.</p>
                     </article>
                 </div>
             </section>
 
-            <dialog id="appConsent" class="identity-consent" aria-labelledby="consentTitle">
-                <div class="identity-consent-card">
-                    <span class="identity-mark" aria-hidden="true">✓</span>
-                    <h2 id="consentTitle">Cho phép BreastCare truy cập?</h2>
-                    <p>BreastCare cần thông tin sau để nhận diện tài khoản của bạn.</p>
-                    <ul class="identity-permissions">
-                        <li><span aria-hidden="true">♙</span> Họ tên và email</li>
-                        <li><span aria-hidden="true">◉</span> Mã tài khoản</li>
-                    </ul>
-                    <p
-                        id="consentError"
-                        class="identity-message"
-                        role="alert"
-                        data-error="true"
-                        hidden
-                    ></p>
-                    <div class="identity-consent-actions">
-                        <button
-                            class="identity-action quiet"
-                            type="button"
-                            data-decision="deny"
-                            autofocus
-                        >
-                            Từ chối
-                        </button>
-                        <button class="identity-action primary" type="button" data-decision="allow">
-                            Cho phép
-                        </button>
+            <section id="about" class="project-about" aria-labelledby="aboutHeading">
+                <div class="project-frame">
+                    <header class="about-heading">
+                        <h2 id="aboutHeading">Giới thiệu</h2>
+                        <p>Mình là Lê Thanh Thảo, sinh viên ngành Khoa học dữ liệu. Mình quan tâm đến cách phân tích dữ liệu, xây dựng mô hình học máy và đưa kết quả vào những ứng dụng dễ sử dụng.</p>
+                    </header>
+                    <div class="project-about-layout">
+                        <div class="about-panel about-academic">
+                            <h3>Thông tin học tập</h3>
+                            <dl>
+                                <div>
+                                    <dt>Trường</dt>
+                                    <dd>Trường Đại học Sư phạm - Đại học Đà Nẵng</dd>
+                                </div>
+                                <div>
+                                    <dt>Khoa</dt>
+                                    <dd>Khoa Toán - Tin</dd>
+                                </div>
+                                <div>
+                                    <dt>Ngành</dt>
+                                    <dd>Khoa học dữ liệu</dd>
+                                </div>
+                                <div>
+                                    <dt>Giảng viên hướng dẫn</dt>
+                                    <dd>TS. Phan Trần Đức Minh</dd>
+                                </div>
+                            </dl>
+                        </div>
+                        <div class="about-panel about-contact">
+                            <h3>Liên hệ</h3>
+                            <ul class="about-contact-list">
+                                <li>
+                                    <a href="mailto:lethao8130@gmail.com">
+                                        <strong>Gmail</strong>
+                                        <span>lethao8130@gmail.com</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://github.com/Le-Thanh-Thao-2106">
+                                        <strong>GitHub</strong>
+                                        <span>Le-Thanh-Thao-2106</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
-            </dialog>
+            </section>
         </main>
-        <script src="/js/portal-client.js?v=fast-entry-1"></script>
-        <script src="/js/hub.js?v=fast-entry-1"></script>
+
+        <footer class="project-frame project-footer">
+            <span>Lê Thanh Thảo</span>
+            <span>Identity Center</span>
+        </footer>
+
+        <dialog id="appConsent" class="identity-consent" aria-labelledby="consentTitle">
+            <div class="identity-consent-card">
+                <h2 id="consentTitle">Cho phép BreastCare truy cập?</h2>
+                <p>BreastCare cần thông tin sau để nhận diện tài khoản của bạn.</p>
+                <ul class="identity-permissions">
+                    <li>Họ tên và email</li>
+                    <li>Mã tài khoản</li>
+                </ul>
+                <p id="consentError" class="identity-message" role="alert" data-error="true" hidden></p>
+                <div class="identity-consent-actions">
+                    <button class="identity-action quiet" type="button" data-decision="deny" autofocus>Từ chối</button>
+                    <button class="identity-action primary" type="button" data-decision="allow">Cho phép</button>
+                </div>
+            </div>
+        </dialog>
     </body>
 </html>

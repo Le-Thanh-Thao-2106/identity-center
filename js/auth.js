@@ -4,6 +4,10 @@ const coverAction = stage.querySelector(".identity-cover-action");
 const route = { login: "/login.html", register: "/register.html" };
 let pendingRequest = null;
 
+function authRoute(mode) {
+    return route[mode] + handoffQuery(breastCareHandoff());
+}
+
 function activePanel() {
     return panels.find((panel) => panel.dataset.formMode === stage.dataset.mode);
 }
@@ -56,7 +60,10 @@ function showMode(mode, { focus = false } = {}) {
     }
 
     const alternate = mode === "login" ? "register" : "login";
-    coverAction.href = route[alternate];
+    coverAction.href = authRoute(alternate);
+    stage.querySelectorAll("a[data-change-mode]").forEach((link) => {
+        link.href = authRoute(link.dataset.changeMode);
+    });
     coverAction.dataset.changeMode = alternate;
     coverAction.textContent = mode === "login" ? "Tạo tài khoản →" : "← Về đăng nhập";
     document.title = mode === "login" ? "Đăng nhập | Identity Center" : "Đăng ký | Identity Center";
@@ -78,7 +85,7 @@ stage.addEventListener("click", (event) => {
     event.preventDefault();
     const mode = link.dataset.changeMode;
     if (pendingRequest || mode === stage.dataset.mode) return;
-    history.pushState(null, "", route[mode]);
+    history.pushState(null, "", authRoute(mode));
     showMode(mode, { focus: true });
 });
 
@@ -150,7 +157,7 @@ for (const panel of panels) {
             if (pendingRequest !== request) return;
 
             if (mode === "register") {
-                history.replaceState(null, "", route.login);
+                history.replaceState(null, "", authRoute("login"));
                 showMode("login", { focus: true });
                 showAuthMessage(activePanel(), "Tạo tài khoản thành công. Vui lòng đăng nhập.");
                 return;
@@ -160,7 +167,7 @@ for (const panel of panels) {
             }
             sessionStorage.setItem(PORTAL_SESSION_KEY, result.portal_token);
             savePortalProfile(result.profile, result.portal_token);
-            location.replace("/");
+            location.replace(`/${handoffQuery(breastCareHandoff())}`);
         } catch (error) {
             if (pendingRequest === request) {
                 showAuthMessage(
@@ -188,7 +195,12 @@ for (const panel of panels) {
 function prepareAuthForm() {
     panels.forEach(resetAuthForm);
     const registered = new URLSearchParams(location.search).has("registered");
-    if (location.search) history.replaceState(null, "", location.pathname);
+    if (location.search) {
+        history.replaceState(null, "", location.pathname + handoffQuery(breastCareHandoff()));
+    }
+    stage.querySelectorAll("a[data-change-mode]").forEach((link) => {
+        link.href = authRoute(link.dataset.changeMode);
+    });
 
     void endPortalSession();
     if (registered && stage.dataset.mode === "login") {
