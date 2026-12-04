@@ -6,7 +6,7 @@ Chạy từ thư mục này bằng `python -m http.server 8000` rồi mở `http
 | --- | --- |
 | DA1 | Chờ tên, mô tả, URL ứng dụng và mã nguồn mô đun. |
 | DA2 | Có liên kết BreastCare SVM. Identity Center chuyển tiếp yêu cầu đăng nhập và hiện hộp cấp quyền nếu tài khoản cần cấp quyền. |
-| DA3 | Chờ tên, mô tả, URL ứng dụng và mã nguồn mô đun. |
+| DA3 | Có liên kết Dự báo PM2.5 và luồng cấp quyền riêng qua máy chủ Identity Center. |
 | DA4 | Chờ tên, mô tả, URL ứng dụng và mã nguồn mô đun. |
 
 Danh mục nằm trong `index.html`. Khi có ứng dụng thật, cập nhật tên và mô tả rồi thêm liên kết HTTPS. Ứng dụng có xác thực tập trung cần hoàn tất đăng ký client và kiểm thử callback trước khi bật liên kết bảo vệ.

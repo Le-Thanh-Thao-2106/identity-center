@@ -8,8 +8,8 @@
         <title>Lê Thanh Thảo | Cổng đồ án</title>
         <link rel="stylesheet" href="/css/portal.css?v=portal-1" />
         <link rel="stylesheet" href="/css/projects.css?v=projects-2" />
-        <script src="/js/portal-client.js?v=projects-1" defer></script>
-        <script src="/js/hub.js?v=projects-1" defer></script>
+        <script src="/js/portal-client.js?v=da3-1" defer></script>
+        <script src="/js/hub.js?v=da3-1" defer></script>
     </head>
     <body class="identity-site project-site">
         <a class="skip-link" href="#main">Đến nội dung chính</a>
@@ -70,8 +70,9 @@
                     </article>
                     <article class="project-card">
                         <span class="project-code">DA3</span>
-                        <h3>Đồ án 3</h3>
-                        <p>Thông tin và ứng dụng sẽ được bổ sung.</p>
+                        <h3>Dự báo PM2.5</h3>
+                        <p>Quan trắc 12 trạm Bắc Kinh và dự báo PM2.5 trước 1 giờ.</p>
+                        <a id="openDa3" class="project-button project-button-solid">Mở DA3</a>
                     </article>
                     <article class="project-card">
                         <span class="project-code">DA4</span>
@@ -139,9 +140,9 @@
         <dialog id="appConsent" class="identity-consent" aria-labelledby="consentTitle">
             <div class="identity-consent-card">
                 <h2 id="consentTitle">Cho phép BreastCare truy cập?</h2>
-                <p>BreastCare cần thông tin sau để nhận diện tài khoản của bạn.</p>
+                <p id="consentDescription">BreastCare cần thông tin để nhận diện tài khoản của bạn.</p>
                 <ul class="identity-permissions">
-                    <li>Họ tên và email</li>
+                    <li id="consentProfile">Họ tên và email</li>
                     <li>Mã tài khoản</li>
                 </ul>
                 <p id="consentError" class="identity-message" role="alert" data-error="true" hidden></p>

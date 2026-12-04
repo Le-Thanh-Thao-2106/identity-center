@@ -5,7 +5,7 @@ const route = { login: "/login.html", register: "/register.html" };
 let pendingRequest = null;
 
 function authRoute(mode) {
-    return route[mode] + handoffQuery(breastCareHandoff());
+    return route[mode] + handoffQuery(appHandoff());
 }
 
 function activePanel() {
@@ -167,7 +167,7 @@ for (const panel of panels) {
             }
             sessionStorage.setItem(PORTAL_SESSION_KEY, result.portal_token);
             savePortalProfile(result.profile, result.portal_token);
-            location.replace(`/${handoffQuery(breastCareHandoff())}`);
+            location.replace(`/${handoffQuery(appHandoff())}`);
         } catch (error) {
             if (pendingRequest === request) {
                 showAuthMessage(
@@ -196,7 +196,7 @@ function prepareAuthForm() {
     panels.forEach(resetAuthForm);
     const registered = new URLSearchParams(location.search).has("registered");
     if (location.search) {
-        history.replaceState(null, "", location.pathname + handoffQuery(breastCareHandoff()));
+        history.replaceState(null, "", location.pathname + handoffQuery(appHandoff()));
     }
     stage.querySelectorAll("a[data-change-mode]").forEach((link) => {
         link.href = authRoute(link.dataset.changeMode);

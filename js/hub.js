@@ -5,6 +5,8 @@ const logoutButton = document.getElementById("logoutButton");
 const openBreastCare = document.getElementById("openBreastCare");
 const consent = document.getElementById("appConsent");
 const consentButtons = [...consent.querySelectorAll("button[data-decision]")];
+const openDa3 = document.getElementById("openDa3");
+openDa3.href = DA3_WEB;
 let launchPending = false;
 
 function showHubMessage(message, error = false) {
@@ -38,7 +40,7 @@ function showPortalProfile(profile) {
 
 function showPortalError(error) {
     if (error.status === 401) {
-        const attempt = breastCareHandoff();
+        const attempt = appHandoff();
         void endPortalSession();
         if (attempt) {
             location.replace(`/login.html${handoffQuery(attempt)}`);
@@ -70,17 +72,24 @@ async function finishLaunch(attempt, decision) {
     consentButtons.forEach((button) => (button.disabled = true));
     openBreastCare.setAttribute("aria-disabled", "true");
     document.getElementById("consentError").hidden = true;
-    if (!consent.open) showHubMessage("Đang mở BreastCare…");
+    const isDa3 = attempt.app === "da3";
+    const appName = isDa3 ? "DA3" : "BreastCare";
+    document.getElementById("consentTitle").textContent = `Cho phép ${appName} truy cập?`;
+    document.getElementById("consentDescription").textContent = `${appName} cần mã tài khoản và tên hiển thị của bạn.`;
+    document.getElementById("consentProfile").textContent = isDa3 ? "Tên hiển thị" : "Họ tên và email";
+    if (!consent.open) showHubMessage(`Đang mở ${appName}…`);
 
     try {
-        const data = await portalRequest("portal/launch", {
+        const data = await portalRequest(isDa3 ? "portal/da3/launch" : "portal/launch", {
             token,
-            body: { app: attempt.app, code_challenge: attempt.codeChallenge, decision },
+            body: isDa3
+                ? { code_challenge: attempt.codeChallenge, decision }
+                : { app: attempt.app, code_challenge: attempt.codeChallenge, decision },
         });
         if (token !== portalToken()) return;
 
         if (data.allowed === true && HANDOFF_VALUE.test(data.authorization_code)) {
-            const profile = data.profile || readPortalProfile();
+            const profile = data.profile || (isDa3 ? null : readPortalProfile());
             if (profile) {
                 profile.permissions = { ...profile.permissions, breastcare: true };
                 savePortalProfile(profile, token);
@@ -89,7 +98,8 @@ async function finishLaunch(attempt, decision) {
                 code: data.authorization_code,
                 state: attempt.state,
             });
-            location.replace(`${BREASTCARE_WEB}/launch.html#${result}`);
+            const callback = isDa3 ? `${attempt.origin}/auth/callback` : `${BREASTCARE_WEB}/launch.html`;
+            location.replace(`${callback}#${result}`);
             return;
         }
         if (data.allowed !== false) {
@@ -101,7 +111,7 @@ async function finishLaunch(attempt, decision) {
             readPortalProfile() ||
             (await portalRequest("portal/profile", { token }));
         if (token !== portalToken()) return;
-        if (decision === "deny") {
+        if (decision === "deny" && !isDa3) {
             profile.permissions = { ...profile.permissions, breastcare: false };
         }
         savePortalProfile(profile, token);
@@ -110,8 +120,8 @@ async function finishLaunch(attempt, decision) {
         if (decision === "deny") {
             clearLaunch();
             if (consent.open) consent.close();
-            showHubMessage("Bạn đã từ chối quyền truy cập của BreastCare.");
-            openBreastCare.focus();
+            showHubMessage(`Bạn đã từ chối quyền truy cập của ${appName}.`);
+            (isDa3 ? openDa3 : openBreastCare).focus();
         } else {
             showHubMessage("");
             if (!consent.open) consent.showModal();
@@ -127,7 +137,7 @@ async function finishLaunch(attempt, decision) {
 
 async function showPortal() {
     const token = portalToken();
-    const attempt = breastCareHandoff();
+    const attempt = appHandoff();
     if (!token) {
         if (attempt) location.replace(`/login.html${handoffQuery(attempt)}`);
         return;
@@ -164,7 +174,7 @@ logoutButton.addEventListener("click", async () => {
     loginLink.focus();
 });
 consentButtons.forEach((button) => {
-    button.addEventListener("click", () => finishLaunch(breastCareHandoff(), button.dataset.decision));
+    button.addEventListener("click", () => finishLaunch(appHandoff(), button.dataset.decision));
 });
 consent.addEventListener("cancel", (event) => {
     if (launchPending) {
