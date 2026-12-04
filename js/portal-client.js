@@ -1,5 +1,7 @@
 const BREASTCARE_WEB = "https://breast-cancer-da2.onrender.com";
 const BREASTCARE_API = "https://breast-cancer-da2-api.onrender.com";
+const DA3_WEB = "https://da3-beijing-forecast.onrender.com";
+const DA3_LOCAL_WEB = "http://127.0.0.1:8100";
 const PORTAL_SESSION_KEY = "identity_portal_token";
 const PORTAL_PROFILE_KEY = "identity_verified_profile";
 const PORTAL_REQUEST_TIMEOUT_MS = 65000;

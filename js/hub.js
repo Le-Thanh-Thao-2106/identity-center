@@ -6,7 +6,6 @@ const openBreastCare = document.getElementById("openBreastCare");
 const consent = document.getElementById("appConsent");
 const consentButtons = [...consent.querySelectorAll("button[data-decision]")];
 const openDa3 = document.getElementById("openDa3");
-openDa3.href = DA3_WEB;
 let launchPending = false;
 
 function showHubMessage(message, error = false) {
