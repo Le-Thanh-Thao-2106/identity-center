@@ -6,6 +6,7 @@ const openBreastCare = document.getElementById("openBreastCare");
 const consent = document.getElementById("appConsent");
 const consentButtons = [...consent.querySelectorAll("button[data-decision]")];
 const openDa3 = document.getElementById("openDa3");
+const da3Entry = openDa3.href;
 let launchPending = false;
 
 function showHubMessage(message, error = false) {
@@ -19,6 +20,7 @@ function clearLaunch() {
 }
 
 function showGuest() {
+    openDa3.href = da3Entry;
     portalAccount.hidden = true;
     logoutButton.hidden = true;
     loginLink.hidden = false;
@@ -26,6 +28,7 @@ function showGuest() {
 }
 
 function showPortalProfile(profile) {
+    openDa3.href = new URL("/auth/launch", da3Entry).href;
     const name = profile.full_name || profile.email || "Người dùng";
     document.getElementById("accountName").textContent = name;
     document.getElementById("accountAvatar").textContent =
