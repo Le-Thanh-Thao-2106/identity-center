@@ -1,5 +1,6 @@
 const hubMessage = document.getElementById("hubMessage");
 const loginLink = document.getElementById("loginLink");
+const registerLink = document.getElementById("registerLink");
 const portalAccount = document.getElementById("portalAccount");
 const logoutButton = document.getElementById("logoutButton");
 const openBreastCare = document.getElementById("openBreastCare");
@@ -23,7 +24,7 @@ function showGuest() {
     openDa3.href = da3Entry;
     portalAccount.hidden = true;
     logoutButton.hidden = true;
-    loginLink.hidden = false;
+    loginLink.hidden = registerLink.hidden = false;
     openBreastCare.textContent = "Mở BreastCare";
 }
 
@@ -35,7 +36,7 @@ function showPortalProfile(profile) {
         Array.from(name)[0].toLocaleUpperCase("vi");
     portalAccount.hidden = false;
     logoutButton.hidden = false;
-    loginLink.hidden = true;
+    loginLink.hidden = registerLink.hidden = true;
     openBreastCare.textContent =
         profile.permissions?.breastcare === false ? "Cấp quyền để mở BreastCare" : "Mở BreastCare";
 }
@@ -44,11 +45,12 @@ function showPortalError(error) {
     if (error.status === 401) {
         const attempt = appHandoff();
         void endPortalSession();
+        showGuest();
         if (attempt) {
-            location.replace(`/login.html${handoffQuery(attempt)}`);
+            if (consent.open) consent.close();
+            openProfileAuth("login", loginLink, attempt.app === "da3" ? "Dự báo PM2.5" : "BreastCare SVM");
         } else {
-            showGuest();
-            showHubMessage("Phiên đã hết hạn. Bạn có thể đăng nhập lại để mở BreastCare.");
+            showHubMessage("Phiên đã hết hạn. Bạn có thể đăng nhập lại để mở dự án.");
         }
         return;
     }
@@ -141,7 +143,9 @@ async function showPortal() {
     const token = portalToken();
     const attempt = appHandoff();
     if (!token) {
-        if (attempt) location.replace(`/login.html${handoffQuery(attempt)}`);
+        if (attempt) {
+            openProfileAuth("login", loginLink, attempt.app === "da3" ? "Dự báo PM2.5" : "BreastCare SVM");
+        }
         return;
     }
 
@@ -163,9 +167,11 @@ async function showPortal() {
     }
 }
 
-openBreastCare.addEventListener("click", (event) => {
-    if (launchPending) event.preventDefault();
-});
+for (const link of [openBreastCare, openDa3]) {
+    link.addEventListener("click", (event) => {
+        if (launchPending) event.preventDefault();
+    });
+}
 logoutButton.addEventListener("click", async () => {
     logoutButton.disabled = true;
     showHubMessage("Đang đăng xuất…");

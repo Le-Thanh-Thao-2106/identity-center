@@ -1,144 +1,613 @@
 <!doctype html>
 <html lang="vi">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="referrer" content="no-referrer" />
-        <meta name="description" content="Danh mục đồ án DA1–DA4 của Lê Thanh Thảo và cổng đăng nhập Identity Center." />
-        <title>Lê Thanh Thảo | Cổng đồ án</title>
-        <link rel="stylesheet" href="/css/portal.css?v=portal-1" />
-        <link rel="stylesheet" href="/css/projects.css?v=projects-2" />
-        <script src="/js/portal-client.js?v=da3-2" defer></script>
-        <script src="/js/hub.js?v=da3-profile" defer></script>
-    </head>
-    <body class="identity-site project-site">
-        <a class="skip-link" href="#main">Đến nội dung chính</a>
-        <header class="project-header">
-            <div class="project-frame project-nav">
-                <a class="project-brand" href="/">
-                    <span class="brand-monogram" aria-hidden="true">LT</span>
-                    <span>Thanh Thảo<span class="brand-caption">Cổng đồ án</span></span>
-                </a>
-                <nav aria-label="Điều hướng chính">
-                    <a href="#projects">Đồ án</a>
-                    <a href="#about">Giới thiệu</a>
-                </nav>
-                <div class="project-account">
-                    <a id="loginLink" class="project-button project-button-outline" href="/login.html">Đăng nhập</a>
-                    <span id="portalAccount" class="identity-account" hidden>
-                        <span id="accountAvatar" aria-hidden="true"></span>
-                        <strong id="accountName"></strong>
-                    </span>
-                    <button id="logoutButton" class="project-button project-button-outline" type="button" hidden>Đăng xuất</button>
-                </div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#eef3df">
+  <meta name="description" content="Trang cá nhân và cổng đồ án DA1–DA4 của Lê Thanh Thảo.">
+  <title>Lê Thanh Thảo | Identity Center</title>
+  <script src="/js/portal-client.js?v=da3-2" defer></script>
+  <script src="/js/profile-auth.js?v=profile-1" defer></script>
+  <script src="/js/hub.js?v=profile-1" defer></script>
+  <script>
+    try {
+      if (localStorage.getItem('identity-center-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <style>
+    :root {
+      --mountain-art: url("/images/profile-mountain.png");
+      --ink: #24382d;
+      --muted: #506155;
+      --green: #254a38;
+      --lime: #e1efb6;
+      --page: #f9f8f1;
+      --line: #2c49332b;
+      --accent: #426b50;
+      --header: #f9f8f1f7;
+      --surface: #fffdf6;
+      --surface-hover: #eaf0d7;
+      --projects: #eeeee2;
+      --hero-sky: radial-gradient(ellipse at 77% 50%, #dce9c6, transparent 59%), linear-gradient(128deg, #f6f7e9, #e6edd8);
+      --width: 1280px;
+      --gutter: clamp(20px, 5vw, 78px);
+      color: var(--ink);
+      background: var(--page);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      scroll-behavior: smooth;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #eef5ff;
+      --muted: #bac8dc;
+      --green: #a8dfc0;
+      --lime: #14382c;
+      --page: #101a2f;
+      --line: #afc9ef38;
+      --accent: #a8d4fb;
+      --header: #101a2ff5;
+      --surface: #192941;
+      --surface-hover: #243954;
+      --projects: #132138;
+      --hero-sky: radial-gradient(ellipse at 77% 50%, #2a4774, transparent 60%), linear-gradient(135deg, #0a1226, #142947);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    [hidden] { display: none !important; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    button:disabled { cursor: default; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    :where(h1,h2,h3,p,figure,dl,dd) { margin: 0; }
+    :where(section[id],article[id]) { scroll-margin-top: 100px; }
+    .wrap { width: min(100%, var(--width)); margin-inline: auto; padding-inline: var(--gutter); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    .skip { position: fixed; z-index: 20; top: 12px; left: 12px; transform: translateY(-160%); }
+    .skip:focus { transform: none; }
+    .header { position: sticky; z-index: 10; top: 0; background: var(--header); border-bottom: 1px solid var(--line); }
+    .header-inner { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: center; min-height: 76px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; justify-self: start; min-height: 44px; font-size: 16px; font-weight: 750; white-space: nowrap; letter-spacing: -.025em; }
+    .brand-mark { display: grid; place-items: center; flex: 0 0 auto; width: 36px; height: 36px; background: var(--green); color: var(--lime); border-radius: 12px; font-size: 13px; letter-spacing: -.035em; }
+    .nav, .account { display: flex; align-items: center; gap: clamp(10px, 2vw, 29px); }
+    .account { justify-self: end; gap: clamp(10px, 1.4vw, 21px); }
+    .theme-button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); }
+    .theme-button:hover { background: var(--surface-hover); }
+    .theme-button svg { width: 19px; height: 19px; }
+    .theme-button .sun, :root[data-theme="dark"] .theme-button .moon { display: none; }
+    :root[data-theme="dark"] .theme-button .sun { display: block; }
+    .nav a, .account > .auth-trigger { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; font-size: 14px; font-weight: 650; }
+    .auth-trigger.plain { border: 0; padding: 0; background: transparent; }
+    .auth-trigger.plain:hover { color: var(--accent); }
+    .nav a { position: relative; color: var(--muted); }
+    .nav a[aria-current], .nav a:hover { color: var(--green); }
+    .nav a[aria-current]::after { content: ""; position: absolute; inset: auto 0 3px; height: 2px; border-radius: 2px; background: currentColor; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 46px;
+      padding: 0 17px; border: 1px solid transparent; border-radius: 999px;
+      background: var(--green); color: #fff; font-weight: 700; font-size: 14px;
+      transition: background-color .18s, box-shadow .18s, transform .18s;
+    }
+    .button:hover { background: #365f47; box-shadow: 0 7px 15px #27573e23; }
+    .button:active { transform: translateY(1px); }
+    .button.subtle { background: transparent; color: var(--green); border-color: #436d4d66; }
+    .button.subtle:hover { background: var(--surface-hover); }
+    :root[data-theme="dark"] .button { color: #132a21; }
+    :root[data-theme="dark"] .button:hover { background: #c7ebd8; }
+    :root[data-theme="dark"] .button.subtle { color: var(--ink); border-color: var(--line); }
+    :root[data-theme="dark"] .button.subtle:hover { background: var(--surface-hover); }
+    .eyebrow { color: var(--muted); font-size: 12px; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
+    .hero {
+      --header-height: 77px;
+      --scene-height: max(525px, calc(100svh - var(--header-height)));
+      --scene-travel: clamp(140px, 32svh, 285px);
+      min-height: calc(var(--scene-height) + var(--scene-travel));
+      position: relative;
+      background: var(--page);
+    }
+    .hero-stage {
+      --depth: 0;
+      position: sticky;
+      top: var(--header-height);
+      isolation: isolate;
+      overflow: clip;
+      background: var(--hero-sky);
+    }
+    .hero-mountain, .hero-near, .hero-scrim {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .hero-mountain, .hero-near {
+      background-image: var(--mountain-art);
+      background-position: 51% 48%;
+      background-size: cover;
+      filter: saturate(.7) brightness(.84);
+      transform-origin: 52% 48%;
+    }
+    .hero-mountain {
+      transform: translateY(calc(var(--depth) * -24px)) scale(calc(1.08 + var(--depth) * .105));
+    }
+    .hero-near {
+      mask-image: radial-gradient(ellipse 65% 83% at 50% 40%, transparent 63%, #000 96%);
+      opacity: calc(1 - var(--depth) * .88);
+      transform: translateY(calc(var(--depth) * -42px)) scale(calc(1.08 + var(--depth) * .36));
+    }
+    :root[data-theme="dark"] :is(.hero-mountain, .hero-near) {
+      filter: saturate(.62) brightness(.67) contrast(1.12);
+    }
+    .hero-scrim {
+      z-index: 2;
+      background:
+        linear-gradient(0deg, var(--page), transparent 29%),
+        linear-gradient(90deg, #f6f7e9fa 0%, #f5f7e9e8 27%, #f1f5e3a6 46%, transparent 73%);
+    }
+    :root[data-theme="dark"] .hero-scrim {
+      background:
+        linear-gradient(0deg, var(--page), #13274731 38%, #172e5626),
+        linear-gradient(90deg, #091328f7 0%, #0b172ddd 24%, #10213e6b 54%, #11284419 100%);
+    }
+    .hero-inner { min-height: var(--scene-height); display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 20px; position: relative; z-index: 4; }
+    .hero-copy { position: relative; z-index: 3; padding-block: 74px; transform: translateY(calc(var(--depth) * -18px)); }
+    .hero h1 { margin: 18px 0 21px; font: 700 clamp(44px, 5.5vw, 78px)/1.08 "Trebuchet MS", Arial, sans-serif; letter-spacing: -.04em; }
+    .hero h1 span { display: block; color: var(--accent); }
+    .hero-copy > p:not(.eyebrow) { color: var(--muted); max-width: 39ch; line-height: 1.65; font-size: clamp(15px, 1.5vw, 18px); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .sky { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; transform: translateY(calc(var(--depth) * -12px)); }
+    .hero-visual { min-width: 0; position: relative; align-self: stretch; display: grid; place-items: end center; transform: translateY(calc(var(--depth) * -33px)); }
+    .portrait { display: block; width: min(100%, 465px); height: clamp(415px, 70svh, 625px); object-fit: contain; object-position: center bottom; position: relative; margin-inline: auto; animation: portrait-float 7s ease-in-out infinite; mask-image: linear-gradient(#000 90%, transparent 100%); }
+    @keyframes portrait-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    .portrait-tag { position: absolute; z-index: 2; bottom: 32px; right: 0; text-align: right; font-size: 13px; color: var(--muted); }
+    .portrait-tag strong { display: block; color: var(--ink); font-size: 15px; font-weight: 650; }
+    .about { padding-block: clamp(65px, 9vw, 126px); overflow: clip; }
+    .about-grid { display: grid; grid-template-columns: minmax(290px, .94fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 8vw, 108px); }
+    .section-title { font: 700 clamp(34px, 4.7vw, 62px)/1.06 "Trebuchet MS", Arial, sans-serif; letter-spacing: -.04em; margin: 12px 0 20px; }
+    .about-text > p:not(.eyebrow) { max-width: 48ch; color: var(--muted); font-size: 17px; line-height: 1.65; }
+    .about-text > p + p { margin-top: 12px; }
+    .contacts { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 25px; }
+    .contact { display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 46px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; font-weight: 650; }
+    .contact:hover { background: var(--surface-hover); }
+    .study-path { list-style: none; margin: 23px 0 0; padding: 0; display: grid; gap: 11px; }
+    .study-path li { display: grid; grid-template-columns: 28px 1fr; align-items: start; gap: 11px; position: relative; }
+    .study-path li:not(:last-child)::after { position: absolute; content: ""; top: 27px; bottom: -12px; left: 13px; border-left: 1px solid var(--line); }
+    .study-path span { display: grid; place-items: center; border-radius: 50%; width: 28px; height: 28px; background: var(--surface-hover); color: var(--accent); font-size: 11px; font-weight: 750; }
+    .study-path strong { display: block; margin: 1px 0 3px; font-size: 15px; }
+    .study-path p { color: var(--muted); font-size: 14px; line-height: 1.45; }
+    .card-scene { width: min(100%, 293px); margin-inline: auto; }
+    .card-assembly { perspective: 1500px; transform-origin: center top; animation: badge-swing 5s ease-in-out infinite paused; }
+    .card-scene.is-playing .card-assembly { animation-play-state: running; }
+    @keyframes badge-swing {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(1.35deg); }
+      75% { transform: rotate(-1.35deg); }
+    }
+    .lanyard { height: clamp(138px, 16vw, 191px); position: relative; margin-bottom: -2px; pointer-events: none; }
+    .lanyard::before { position: absolute; content: ""; width: 43px; inset: 0 auto 25px 50%; transform: translateX(-50%); background: repeating-linear-gradient(90deg, #ffffff29 0 1px, transparent 1px 3px), linear-gradient(105deg,#637f70,#a6b8a9 50%,#577368); box-shadow: 0 9px 22px #102b2428; }
+    .lanyard::after { position: absolute; content: ""; width: 27px; height: 42px; bottom: 0; left: 50%; transform: translateX(-50%); border: 4px solid #afbdbb; background: linear-gradient(110deg, transparent, #ffffff96, transparent); border-radius: 12px; box-shadow: 0 2px 3px #223f3b70, inset 1px 1px 1px #f6ffffcd; z-index: 2; }
+    .card-inner { position: relative; display: grid; transform-style: preserve-3d; transition: transform .65s cubic-bezier(.3,.72,.32,1); }
+    .card-inner.is-flipped { transform: rotateY(180deg); }
+    .card-face {
+      grid-area: 1 / 1; position: relative; min-width: 0; overflow: hidden;
+      padding: 29px 20px 20px; border: 4px double #b8c7be; border-radius: 17px;
+      box-shadow: 0 17px 40px #142d2538, inset 0 0 0 4px #ffffff82;
+      backface-visibility: hidden; color: #163329;
+    }
+    .card-face::before { content: ""; position: absolute; width: 26px; height: 6px; top: 9px; left: calc(50% - 13px); background: #829888; border-radius: 6px; box-shadow: inset 0 1px 2px #465e51; }
+    .card-front { background: linear-gradient(150deg,#f9fcf7,#e7eee4); }
+    .card-back { transform: rotateY(180deg); background: #f2f6ec; }
+    .card-heading { position: relative; z-index: 1; font-size: 12px; letter-spacing: .12em; font-weight: 750; text-transform: uppercase; }
+    .card-front .card-heading { padding: 7px 0 9px; border-bottom: 2px solid #446d57; }
+    .id-grid { display: grid; grid-template-columns: 1fr; text-align: center; justify-items: center; gap: 10px; margin-top: 14px; }
+    .id-photo { aspect-ratio: .87; width: 92px; height: auto; object-fit: cover; object-position: 50% 20%; background: #dce7d9; border: 1px solid #aac1ad; border-radius: 9px; }
+    .id-name { font-size: 25px; letter-spacing: -.035em; line-height: 1.06; font-weight: 750; }
+    .id-major { margin-top: 4px; color: #446452; font-size: 14px; line-height: 1.35; }
+    .card-fields { display: grid; gap: 5px; margin-top: 12px; font-size: 12px; }
+    .card-fields div { display: flex; justify-content: space-between; gap: 6px; border-bottom: 1px dotted #a2b6a6; padding: 0 0 4px; }
+    .card-fields dt { color: #446452; }
+    .card-fields dd { font-weight: 650; text-align: right; }
+    .card-back .card-heading { padding-bottom: 9px; border-bottom: 2px solid #446d57; }
+    .qr-button { display: block; width: min(100%, 210px); margin: 12px auto 7px; padding: 0; border: 1px solid #a8bbaa; border-radius: 9px; background: white; overflow: hidden; }
+    .qr-button img, .qr-view img { display: block; width: 100%; height: auto; }
+    .qr-caption { text-align: center; color: #446452; font-size: 13px; }
+    .card-footer { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 15px; }
+    .projects { padding-block: clamp(60px, 8vw, 106px); background: var(--projects); border-block: 1px solid var(--line); }
+    .project-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 26px; margin-bottom: 29px; }
+    .project-heading .section-title { margin-bottom: 0; }
+    .project-heading > p { max-width: 36ch; color: var(--muted); line-height: 1.55; }
+    .project-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+    .project-tab {
+      min-height: 125px; position: relative; display: grid; align-content: space-between; gap: 16px; text-align: left;
+      border: 1px solid #4460414f; border-radius: 14px; padding: 17px 16px; background: var(--project-color);
+      box-shadow: 0 7px 11px #2a4b3510; transition: transform .24s, box-shadow .24s, border-color .24s;
+    }
+    .project-tab:hover { transform: translateY(-3px); box-shadow: 0 10px 16px #2a4b3525; }
+    .project-tab[aria-selected="true"] { border: 2px solid var(--green); padding: 16px 15px; box-shadow: 0 8px 0 #2a4b3522; }
+    .project-tab[aria-selected="true"] .tab-arrow { background: var(--green); color: #fff; }
+    .project-tab strong { padding-right: 29px; line-height: 1.15; font-size: clamp(16px, 1.6vw, 22px); letter-spacing: -.035em; }
+    .project-tab .tab-arrow { position: absolute; right: 12px; top: 12px; display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; background: #f9f8f17d; }
+    .project-details { margin-top: 20px; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: var(--surface); }
+    :root[data-theme="dark"] .project-tab { color: #26382e; }
+    :root[data-theme="dark"] .project-tab .eyebrow { color: #405348; }
+    :root[data-theme="dark"] .project-tab[aria-selected="true"] .tab-arrow { background: #254a38; }
+    .project-panel { display: grid; grid-template-columns: minmax(220px, .8fr) 1fr; align-items: stretch; }
+    .project-art { min-height: 270px; isolation: isolate; position: relative; overflow: hidden; display: grid; place-items: center; background: var(--project-color); }
+    .project-art::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, #24382d42 1px, transparent 1.6px) 0 0 / 19px 19px; opacity: .55; }
+    .project-art .art-word { font-size: clamp(72px, 10vw, 152px); font-weight: 850; letter-spacing: -.1em; line-height: 1; color: #fff9; }
+    .project-art svg { position: absolute; width: min(55%, 224px); height: auto; color: #244535; filter: drop-shadow(0 10px 21px #24453532); }
+    .project-copy { padding: clamp(24px, 4vw, 49px); }
+    .project-copy h3 { font-size: clamp(26px, 4vw, 48px); line-height: 1.05; letter-spacing: -.062em; margin-top: 8px; }
+    .project-copy p:not(.eyebrow) { color: var(--muted); line-height: 1.6; margin-top: 12px; max-width: 53ch; }
+    .project-copy ul { margin: 12px 0 0; padding-left: 19px; color: var(--muted); line-height: 1.6; }
+    .project-copy .button { margin-top: 20px; }
+    .project-copy .unavailable { font-size: 14px; }
+    .footer { padding-block: 25px; display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 14px; }
+    .gate {
+      width: min(calc(100% - 32px), 470px); max-height: calc(100% - 32px); padding: 27px;
+      border: 1px solid var(--line); border-radius: 21px; color: var(--ink); background: var(--surface);
+      box-shadow: 0 23px 90px #20352551;
+    }
+    .gate::backdrop { background: #16271db0; }
+    .gate h2 { margin: 9px 0; font-size: clamp(29px, 5vw, 38px); letter-spacing: -.065em; line-height: 1.02; }
+    .gate > p:not(.eyebrow) { color: var(--muted); line-height: 1.5; max-width: 33ch; }
+    .gate-close { position: absolute; top: 10px; right: 10px; min-width: 44px; min-height: 44px; background: transparent; border: 0; border-radius: 50%; font-size: 22px; }
+    .gate-close:hover { background: var(--surface-hover); }
+    :root:has(#access-gate[open]) { overflow: hidden; scrollbar-gutter: stable; }
+    .auth-dialog { width: min(calc(100% - 32px), 850px); padding: 0; border-radius: 23px; }
+    .auth-dialog[open] { animation: auth-arrive .24s cubic-bezier(.22,.75,.3,1) both; }
+    @keyframes auth-arrive { from { opacity: 0; transform: translateY(10px) scale(.985); } }
+    .auth-dialog::backdrop { background: #081321b8; backdrop-filter: blur(5px); }
+    .auth-layout { display: grid; grid-template-columns: .88fr 1fr; min-height: 500px; }
+    .auth-cover {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 26px;
+      padding: 31px clamp(21px, 3.3vw, 39px) 35px; color: #f1f6fe;
+      background: linear-gradient(180deg, #0d1f39ad 0%, #10243b20 36%, #0b192ee8 84%, #0b192e),
+        var(--mountain-art) 50% center / cover, #10243b;
+    }
+    .auth-brand { display: flex; align-items: center; gap: 10px; }
+    .auth-brand .brand-mark { display: grid; width: 34px; height: 34px; border-radius: 10px; background: #b6e0c8; color: #182f26; }
+    .auth-brand .eyebrow { color: #e6edfa; }
+    .auth-cover-copy { font: 700 clamp(30px, 4vw, 52px)/1.06 "Trebuchet MS", Arial, sans-serif; letter-spacing: -.05em; }
+    .auth-cover-copy span { display: block; color: #b6e0c8; }
+    .auth-content { padding: 32px clamp(22px, 4vw, 44px) 34px; min-width: 0; }
+    .auth-dialog .gate-close { z-index: 1; }
+    .auth-modes {
+      display: inline-grid; grid-template-columns: 1fr 1fr; gap: 3px; max-width: calc(100% - 24px);
+      padding: 3px; border: 1px solid var(--line); border-radius: 12px; background: var(--page);
+    }
+    .auth-mode {
+      min-height: 44px; padding: 0 16px; border: 1px solid transparent; border-radius: 9px; white-space: nowrap;
+      color: var(--muted); background: transparent; font-size: 14px; font-weight: 700;
+    }
+    .auth-mode:hover { color: var(--ink); }
+    .auth-mode[aria-pressed="true"] { color: var(--ink); background: var(--surface); border-color: var(--line); box-shadow: 0 1px 3px #0e20131a; }
+    .auth-dialog h2 { padding-right: 14px; margin: 23px 0 7px; font: 700 clamp(31px, 5vw, 43px)/1.06 "Trebuchet MS", Arial, sans-serif; letter-spacing: -.045em; }
+    .auth-content > p { color: var(--muted); line-height: 1.5; font-size: 14px; }
+    .auth-form { margin-top: 19px; }
+    .auth-fields { display: grid; gap: 12px; }
+    .auth-field { display: grid; gap: 6px; font-size: 14px; font-weight: 650; }
+    .auth-field input {
+      width: 100%; min-width: 0; min-height: 46px; border: 1px solid var(--line); border-radius: 10px;
+      padding: 9px 12px; background: var(--page); color: var(--ink); font: inherit; font-size: 16px; font-weight: 400;
+    }
+    .auth-field input::placeholder { color: var(--muted); opacity: 1; }
+    .auth-password { position: relative; }
+    .auth-password input { padding-right: 52px; }
+    .auth-eye {
+      position: absolute; top: 1px; right: 1px; display: grid; place-items: center;
+      width: 44px; height: 44px; padding: 0; border: 0; border-radius: 9px;
+      color: var(--muted); background: transparent;
+    }
+    .auth-eye:hover { color: var(--ink); background: var(--surface-hover); }
+    .auth-eye svg { width: 20px; height: 20px; }
+    .auth-eye .eye-off, .auth-eye[aria-pressed="true"] .eye-on { display: none; }
+    .auth-eye[aria-pressed="true"] .eye-off { display: block; }
+    .auth-primary { width: 100%; border-radius: 10px; margin-top: 2px; }
+    .auth-primary svg { width: 17px; height: 17px; }
+    .auth-recovery { display: inline-flex; min-height: 44px; align-items: center; justify-self: start; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; font-size: 14px; }
+    .portal-account { display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 180px; font-size: 14px; }
+    .portal-account strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .portal-account .brand-mark { display: grid; width: 30px; height: 30px; border-radius: 10px; }
+    .portal-message { color: var(--muted); padding-block: 12px; background: var(--surface); }
+    .portal-consent-body h2 { margin: 0 0 12px; }
+    .portal-consent-body p, .portal-consent-body ul { color: var(--muted); line-height: 1.55; }
+    .portal-consent-actions { display: flex; justify-content: end; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    :is(.auth-result, .portal-message, #consentError)[data-error="true"] { color: #a02727; }
+    :root[data-theme="dark"] :is(.auth-result, .portal-message, #consentError)[data-error="true"] { color: #ffb9b6; }
+    .auth-result { padding: 13px 15px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface-hover); }
+    @media (max-width: 610px) {
+      .auth-layout { grid-template-columns: 1fr; min-height: 0; }
+      .auth-cover { min-height: 119px; gap: 11px; padding: 15px 19px 17px; background-position: center, center 43%; }
+      .auth-cover-copy { font-size: 26px; line-height: 1.1; }
+      .auth-cover-copy span { display: inline; }
+      .auth-content { padding: 19px 20px 14px; }
+      .auth-modes { max-width: 100%; }
+      .auth-dialog h2 { margin-top: 17px; }
+      .auth-dialog .gate-close { color: #f1f6fe; background: #101d34d4; }
+      .auth-dialog .gate-close:hover { background: #29415b; }
+    }
+    .qr-view { width: min(calc(100% - 24px), 530px, calc(100dvh - 65px)); padding: 48px 12px 12px; }
+    .qr-view img { border-radius: 8px; }
+    @media (max-width: 900px) {
+      .portrait { width: min(100%, 410px); }
+    }
+    @media (max-width: 720px) {
+      :where(section[id],article[id]) { scroll-margin-top: 114px; }
+      .header-inner { grid-template-columns: 1fr auto; min-height: 0; column-gap: 9px; row-gap: 0; padding-block: 5px; }
+      .nav { grid-row: 2; grid-column: 1 / -1; justify-content: center; }
+      .account { grid-row: 1; grid-column: 2; }
+      .portal-account { max-width: 105px; }
+      .portal-account .brand-mark { display: none; }
+      .hero { min-height: auto; }
+      .hero-stage { position: relative; top: auto; }
+      .hero-inner { grid-template-columns: 1fr; gap: 0; min-height: 0; }
+      .hero-mountain, .hero-near { background-position: 53% center; }
+      .hero-scrim {
+        background: linear-gradient(180deg, #f6f7e9f9, #f6f7e9df 36%, transparent 68%, var(--page));
+      }
+      :root[data-theme="dark"] .hero-scrim {
+        background: linear-gradient(180deg, #091328f7, #0b172de2 34%, #10213e37 68%, var(--page));
+      }
+      .hero-copy { padding-block: 42px 12px; }
+      .hero h1 { font-size: clamp(40px, 9vw, 66px); margin-block: 12px 15px; }
+      .hero-actions { margin-top: 18px; }
+      .hero-visual { margin: 10px auto 0; width: min(100%, 440px); }
+      .portrait { width: min(100%, 338px); height: clamp(300px, 88vw, 410px); }
+      .portrait-tag { bottom: 10px; right: 0; padding: 7px 9px; border-radius: 8px; background: var(--header); }
+      .portrait-tag strong { font-size: 14px; }
+      .portrait-tag span { font-size: 12px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-text { grid-row: 1; }
+      .project-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .project-tab { min-height: 97px; }
+      .project-panel { grid-template-columns: 1fr; }
+      .project-art { min-height: 166px; }
+      .project-art svg { width: min(31%, 130px); }
+    }
+    @media (max-width: 380px) {
+      .header-inner { padding-inline: 12px; }
+      .brand { gap: 6px; font-size: 14px; }
+      .brand-mark { width: 30px; height: 30px; border-radius: 9px; }
+      .account { gap: 8px; }
+      .account > .auth-trigger { font-size: 13px; }
+      .account .button { padding-inline: 11px; }
+      .theme-button { width: 40px; height: 44px; }
+    }
+    @media (max-width: 350px) { .brand-mark { display: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      :root { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      .hero { min-height: auto; }
+      .hero-stage { position: relative; top: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip button" href="#trang-chu">Đến nội dung chính</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#trang-chu"><span class="brand-mark" aria-hidden="true">LT</span> Thanh Thảo</a>
+      <nav class="nav" aria-label="Điều hướng chính">
+        <a href="#trang-chu" aria-current="location">Trang chủ</a>
+        <a href="#gioi-thieu">Giới thiệu</a>
+        <a href="#du-an">Dự án</a>
+      </nav>
+      <div class="account">
+        <button class="theme-button" id="theme-toggle" type="button" aria-label="Chế độ tối" aria-pressed="false" title="Đổi chế độ sáng / tối">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 15.1A8.6 8.6 0 0 1 9 3.6 8.9 8.9 0 1 0 20.4 15.1Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+        <button class="auth-trigger plain" id="loginLink" type="button" data-auth="login" aria-haspopup="dialog">Đăng nhập</button>
+        <button class="auth-trigger button" id="registerLink" type="button" data-auth="register" aria-haspopup="dialog">Đăng ký</button>
+        <span id="portalAccount" class="portal-account" hidden><span id="accountAvatar" class="brand-mark" aria-hidden="true"></span><strong id="accountName"></strong></span>
+        <button id="logoutButton" class="button subtle" type="button" hidden>Đăng xuất</button>
+      </div>
+    </div>
+  </header>
+  <p id="hubMessage" class="wrap portal-message" role="status" hidden></p>
+  <main>
+    <section class="hero" id="trang-chu" aria-labelledby="welcome-title">
+      <div class="hero-stage">
+      <div class="hero-mountain" aria-hidden="true"></div>
+      <div class="hero-near" aria-hidden="true"></div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <canvas class="sky" id="hero-sky" aria-hidden="true"></canvas>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Lê Thanh Thảo · Identity Center</p>
+          <h1 id="welcome-title">Một tài khoản, <span>mọi dự án.</span></h1>
+          <p>Chào bạn, mình là Thanh Thảo. Đây là nơi bạn có thể tìm hiểu và truy cập các dự án của mình bằng một tài khoản chung.</p>
+          <div class="hero-actions">
+            <a class="button" href="#du-an">Khám phá dự án <span aria-hidden="true">↗</span></a>
+            <a class="button subtle" href="#gioi-thieu">Tìm hiểu về mình</a>
+          </div>
+        </div>
+        <figure class="hero-visual">
+          <img class="portrait" src="/images/profile-portrait.webp" width="680" height="907" alt="Chân dung Lê Thanh Thảo">
+          <figcaption class="portrait-tag"><strong>Lê Thanh Thảo</strong><span>Sinh viên Khoa học dữ liệu</span></figcaption>
+        </figure>
+      </div>
+      </div>
+    </section>
+    <section class="about wrap" id="gioi-thieu" aria-labelledby="about-title">
+      <div class="about-grid">
+        <div class="card-scene">
+          <div class="card-drop">
+            <div class="card-assembly">
+              <div class="lanyard" aria-hidden="true"></div>
+              <div class="card-inner" id="student-card">
+            <div class="card-face card-front" id="card-front">
+              <p class="card-heading">Hồ sơ sinh viên</p>
+              <div class="id-grid">
+                <img class="id-photo" id="student-photo" width="120" height="146" alt="Chân dung Lê Thanh Thảo">
+                <div><p class="id-name">Lê Thanh Thảo</p><p class="id-major">Khoa học dữ liệu</p></div>
+              </div>
+              <dl class="card-fields">
+                <div><dt>Khoa</dt><dd>Toán – Tin</dd></div>
+                <div><dt>Trường</dt><dd>ĐH Sư phạm · ĐH Đà Nẵng</dd></div>
+              </dl>
             </div>
+            <div class="card-face card-back" id="card-back" aria-hidden="true" inert>
+              <p class="card-heading">Lê Thanh Thảo</p>
+              <button class="qr-button" id="show-qr" type="button" aria-haspopup="dialog" aria-label="Phóng to mã QR">
+                <img id="card-qr" src="/images/profile-qr.png" width="2560" height="2560" alt="Mã QR của Lê Thanh Thảo">
+              </button>
+              <p class="qr-caption">Bấm vào mã để phóng to.</p>
+            </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <button class="button subtle" id="flip-card" type="button" aria-controls="student-card">Lật thẻ <span aria-hidden="true">↻</span></button>
+            <button class="button subtle" id="toggle-auto-flip" type="button" aria-controls="student-card">Dừng tự lật</button>
+          </div>
+          <p class="sr-only" id="card-status" role="status"></p>
+        </div>
+        <div class="about-text">
+          <p class="eyebrow">Giới thiệu</p>
+          <h2 class="section-title" id="about-title">Mình là Thanh Thảo.</h2>
+          <p>Mình học ngành Khoa học dữ liệu tại Trường Đại học Sư phạm – Đại học Đà Nẵng. Qua các đồ án, mình tìm hiểu cách đi từ dữ liệu ban đầu đến một ứng dụng mà người khác có thể tự dùng và xem kết quả.</p>
+          <ol class="study-path" aria-label="Những hướng mình đang tìm hiểu">
+            <li><span aria-hidden="true">01</span><div><strong>Phân tích dữ liệu</strong><p>Khám phá dữ liệu và trực quan hóa những thay đổi theo thời gian.</p></div></li>
+            <li><span aria-hidden="true">02</span><div><strong>Xây dựng mô hình</strong><p>Thử nghiệm và đánh giá các mô hình phù hợp với từng bài toán.</p></div></li>
+            <li><span aria-hidden="true">03</span><div><strong>Đưa lên web</strong><p>Thiết kế giao diện giúp người dùng thao tác và đọc kết quả mô hình.</p></div></li>
+          </ol>
+          <div class="contacts" aria-label="Liên hệ">
+            <a class="contact" href="mailto:lethao8130@gmail.com">Gmail <span class="sr-only">lethao8130@gmail.com</span><span aria-hidden="true">↗</span></a>
+            <a class="contact" href="https://github.com/Le-Thanh-Thao-2106" target="_blank" rel="noopener">GitHub <span class="sr-only">Le-Thanh-Thao-2106</span><span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="projects" id="du-an" aria-labelledby="projects-title">
+      <div class="wrap">
+        <header class="project-heading">
+          <div>
+            <p class="eyebrow">Danh mục đồ án</p>
+            <h2 class="section-title" id="projects-title">Dự án</h2>
+          </div>
+          <p>Chọn thẻ để xem chi tiết. Khi mở ứng dụng, bạn sẽ dùng tài khoản Identity Center.</p>
         </header>
-
-        <main id="main">
-            <section class="project-hero" aria-labelledby="pageHeading">
-                <div class="project-frame project-hero-layout">
-                    <div>
-                        <p class="project-kicker">Danh mục cá nhân · DA1–DA4</p>
-                        <h1 id="pageHeading">Lê Thanh Thảo</h1>
-                        <p class="project-intro">Các đồ án của mình về phát triển ứng dụng và đưa mô hình học máy vào sử dụng trên web.</p>
-                        <a class="project-button project-button-solid" href="#projects">Khám phá đồ án</a>
-                    </div>
-                    <div class="project-portrait">
-                        <img src="/images/thanh-thao.webp" alt="Chân dung Lê Thanh Thảo" />
-                    </div>
-                </div>
-            </section>
-
-            <section id="projects" class="project-frame project-section" aria-labelledby="projectsHeading">
-                <header class="project-section-heading">
-                    <h2 id="projectsHeading">Đồ án</h2>
-                    <p>Chọn một đồ án để tìm hiểu hoặc mở ứng dụng.</p>
-                </header>
-                <p id="hubMessage" class="identity-message project-status" role="status" hidden></p>
-                <!-- Khi có ứng dụng, điền tên, mô tả và thay trạng thái bằng liên kết HTTPS đã xác minh. -->
-                <div class="project-grid">
-                    <article class="project-card">
-                        <span class="project-code">DA1</span>
-                        <h3>Đồ án 1</h3>
-                        <p>Thông tin và ứng dụng sẽ được bổ sung.</p>
-                    </article>
-                    <article class="project-card project-card-featured">
-                        <span class="project-code">DA2</span>
-                        <h3>BreastCare SVM</h3>
-                        <p>Phân loại mẫu WDBC bằng SVM. Hỗ trợ phân tích một mẫu, tải tệp nhiều mẫu và so sánh bốn kernel.</p>
-                        <a id="openBreastCare" class="project-button project-button-solid" href="https://breast-cancer-da2.onrender.com/launch.html">Mở BreastCare</a>
-                    </article>
-                    <article class="project-card">
-                        <span class="project-code">DA3</span>
-                        <h3>Dự báo PM2.5</h3>
-                        <p>Quan trắc 12 trạm Bắc Kinh và dự báo PM2.5 trước 1 giờ.</p>
-                        <a id="openDa3" class="project-button project-button-solid" href="https://da3-beijing-forecast.onrender.com/" referrerpolicy="origin">Mở DA3</a>
-                    </article>
-                    <article class="project-card">
-                        <span class="project-code">DA4</span>
-                        <h3>Đồ án 4</h3>
-                        <p>Thông tin và ứng dụng sẽ được bổ sung.</p>
-                    </article>
-                </div>
-            </section>
-
-            <section id="about" class="project-about" aria-labelledby="aboutHeading">
-                <div class="project-frame">
-                    <header class="about-heading">
-                        <h2 id="aboutHeading">Giới thiệu</h2>
-                        <p>Mình là Lê Thanh Thảo, sinh viên ngành Khoa học dữ liệu. Mình quan tâm đến cách phân tích dữ liệu, xây dựng mô hình học máy và đưa kết quả vào những ứng dụng dễ sử dụng.</p>
-                    </header>
-                    <div class="project-about-layout">
-                        <div class="about-panel about-academic">
-                            <h3>Thông tin học tập</h3>
-                            <dl>
-                                <div>
-                                    <dt>Trường</dt>
-                                    <dd>Trường Đại học Sư phạm - Đại học Đà Nẵng</dd>
-                                </div>
-                                <div>
-                                    <dt>Khoa</dt>
-                                    <dd>Khoa Toán - Tin</dd>
-                                </div>
-                                <div>
-                                    <dt>Ngành</dt>
-                                    <dd>Khoa học dữ liệu</dd>
-                                </div>
-                                <div>
-                                    <dt>Giảng viên hướng dẫn</dt>
-                                    <dd>TS. Phan Trần Đức Minh</dd>
-                                </div>
-                            </dl>
-                        </div>
-                        <div class="about-panel about-contact">
-                            <h3>Liên hệ</h3>
-                            <ul class="about-contact-list">
-                                <li>
-                                    <a href="mailto:lethao8130@gmail.com">
-                                        <strong>Gmail</strong>
-                                        <span>lethao8130@gmail.com</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="https://github.com/Le-Thanh-Thao-2106">
-                                        <strong>GitHub</strong>
-                                        <span>Le-Thanh-Thao-2106</span>
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </main>
-
-        <footer class="project-frame project-footer">
-            <span>Lê Thanh Thảo</span>
-            <span>Identity Center</span>
-        </footer>
-
-        <dialog id="appConsent" class="identity-consent" aria-labelledby="consentTitle">
-            <div class="identity-consent-card">
+        <div class="project-tabs" role="tablist" aria-label="Chọn dự án">
+          <button type="button" class="project-tab" id="tab-da1" role="tab" aria-controls="detail-da1" aria-selected="false" tabindex="-1" style="--project-color:#e8def2"><span class="eyebrow">DA1</span><strong>Đồ án 1</strong><span class="tab-arrow" aria-hidden="true">↘</span></button>
+          <button type="button" class="project-tab" id="tab-da2" role="tab" aria-controls="detail-da2" aria-selected="true" style="--project-color:#dae9d0"><span class="eyebrow">DA2</span><strong>BreastCare SVM</strong><span class="tab-arrow" aria-hidden="true">↘</span></button>
+          <button type="button" class="project-tab" id="tab-da3" role="tab" aria-controls="detail-da3" aria-selected="false" tabindex="-1" style="--project-color:#f3e6bc"><span class="eyebrow">DA3</span><strong>Dự báo PM2.5</strong><span class="tab-arrow" aria-hidden="true">↘</span></button>
+          <button type="button" class="project-tab" id="tab-da4" role="tab" aria-controls="detail-da4" aria-selected="false" tabindex="-1" style="--project-color:#f0ddd9"><span class="eyebrow">DA4</span><strong>Đồ án 4</strong><span class="tab-arrow" aria-hidden="true">↘</span></button>
+        </div>
+        <div class="project-details">
+          <article class="project-panel" id="detail-da1" role="tabpanel" aria-labelledby="tab-da1" tabindex="0" hidden>
+            <div class="project-art" style="--project-color:#e8def2" aria-hidden="true"><span class="art-word">DA1</span></div>
+            <div class="project-copy">
+              <p class="eyebrow">DA1 · Đang cập nhật</p>
+              <h3>Đồ án 1</h3>
+              <p>Phần giới thiệu, chức năng chính và đường dẫn ứng dụng sẽ được bổ sung khi có thông tin chính thức.</p>
+              <p class="unavailable">Chưa có liên kết ứng dụng.</p>
+            </div>
+          </article>
+          <article class="project-panel" id="detail-da2" role="tabpanel" aria-labelledby="tab-da2" tabindex="0">
+            <div class="project-art" style="--project-color:#dae9d0" aria-hidden="true">
+              <span class="art-word">DA2</span>
+              <svg viewBox="0 0 220 145" fill="none">
+                <rect x="1" y="1" width="218" height="143" rx="16" fill="#f6f9ed" stroke="currentColor"/>
+                <path d="M31 113L186 33M43 126L198 46M19 100L174 20" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 5"/>
+                <g fill="#476c52"><circle cx="51" cy="53" r="5"/><circle cx="70" cy="38" r="5"/><circle cx="74" cy="61" r="5"/><circle cx="96" cy="41" r="5"/></g>
+                <g fill="#a27b4d"><circle cx="127" cy="104" r="5"/><circle cx="149" cy="87" r="5"/><circle cx="151" cy="109" r="5"/><circle cx="175" cy="96" r="5"/></g>
+              </svg>
+            </div>
+            <div class="project-copy">
+              <p class="eyebrow">DA2 · Phân loại dữ liệu</p>
+              <h3>BreastCare SVM</h3>
+              <p>Ứng dụng thử nghiệm mô hình Support Vector Machine trên dữ liệu WDBC để phân loại mẫu khối u vú.</p>
+              <ul><li>Phân tích một mẫu hoặc tải tệp nhiều mẫu.</li><li>So sánh kết quả giữa bốn kernel SVM.</li></ul>
+              <a id="openBreastCare" class="button launch" data-project="da2" href="https://breast-cancer-da2.onrender.com/launch.html">Mở BreastCare</a>
+            </div>
+          </article>
+          <article class="project-panel" id="detail-da3" role="tabpanel" aria-labelledby="tab-da3" tabindex="0" hidden>
+            <div class="project-art" style="--project-color:#f3e6bc" aria-hidden="true">
+              <span class="art-word">DA3</span>
+              <svg viewBox="0 0 220 145" fill="none">
+                <rect x="1" y="1" width="218" height="143" rx="16" fill="#fffbec" stroke="currentColor"/>
+                <path d="M30 29v86h165M31 50h162M31 71h162M31 92h162" stroke="#a8a48b" stroke-width="1" stroke-dasharray="3 4"/>
+                <path d="M31 96l26-15 24 7 25-30 29 11 27-29 31 11" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M31 102l26-11 24 8 25-20 29 4 27-27 31 13" stroke="#a77a3a" stroke-width="2" stroke-dasharray="4 5"/>
+              </svg>
+            </div>
+            <div class="project-copy">
+              <p class="eyebrow">DA3 · Dự báo chuỗi thời gian</p>
+              <h3>Dự báo PM2.5</h3>
+              <p>Dashboard theo dõi chất lượng không khí tại 12 trạm ở Bắc Kinh và dự báo nồng độ PM2.5 trước một giờ từ dòng quan trắc mô phỏng.</p>
+              <ul><li>Xem số đo và dự báo theo từng trạm.</li><li>Đối chiếu dự báo với giá trị quan trắc khi có dữ liệu.</li></ul>
+              <a id="openDa3" class="button launch" data-project="da3" href="https://da3-beijing-forecast.onrender.com/" referrerpolicy="origin">Mở DA3</a>
+            </div>
+          </article>
+          <article class="project-panel" id="detail-da4" role="tabpanel" aria-labelledby="tab-da4" tabindex="0" hidden>
+            <div class="project-art" style="--project-color:#f0ddd9" aria-hidden="true"><span class="art-word">DA4</span></div>
+            <div class="project-copy">
+              <p class="eyebrow">DA4 · Đang cập nhật</p>
+              <h3>Đồ án 4</h3>
+              <p>Phần giới thiệu, chức năng chính và đường dẫn ứng dụng sẽ được bổ sung khi có thông tin chính thức.</p>
+              <p class="unavailable">Chưa có liên kết ứng dụng.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>Lê Thanh Thảo</span><span>Identity Center</span></footer>
+  <dialog class="gate auth-dialog" id="access-gate" aria-labelledby="gate-title" aria-describedby="gate-description">
+    <form method="dialog"><button type="submit" class="gate-close" aria-label="Đóng">×</button></form>
+    <div class="auth-layout">
+      <div class="auth-cover">
+        <div class="auth-brand"><span class="brand-mark" aria-hidden="true">LT</span><span class="eyebrow">Identity Center</span></div>
+        <p class="auth-cover-copy">Một tài khoản, <span>mọi dự án.</span></p>
+      </div>
+      <div class="auth-content">
+        <div class="auth-modes" role="group" aria-label="Chọn biểu mẫu">
+          <button class="auth-mode" type="button" data-auth-mode="login" aria-pressed="true">Đăng nhập</button>
+          <button class="auth-mode" type="button" data-auth-mode="register" aria-pressed="false">Đăng ký</button>
+        </div>
+        <h2 id="gate-title">Đăng nhập</h2>
+        <p id="gate-description">Dùng tài khoản chung để truy cập các dự án của Thanh Thảo.</p>
+        <form class="auth-form" id="auth-form" method="dialog" autocomplete="off">
+          <div class="auth-fields" id="auth-fields">
+            <label class="auth-field" id="auth-name-field" hidden>Họ và tên
+              <input id="auth-name" type="text" maxlength="120" autocomplete="name" placeholder="Họ và tên của bạn" disabled>
+            </label>
+            <label class="auth-field">Email
+              <input id="auth-email" type="email" required placeholder="ban@example.com" inputmode="email" maxlength="254" autocomplete="username" spellcheck="false" autofocus>
+            </label>
+            <div class="auth-field">
+              <label for="auth-password">Mật khẩu</label>
+              <div class="auth-password">
+                <input id="auth-password" type="password" required maxlength="128" autocomplete="new-password">
+                <button class="auth-eye" id="auth-password-toggle" type="button" aria-label="Hiện mật khẩu" aria-pressed="false" aria-controls="auth-password">
+                  <svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.6"/></svg>
+                  <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 18 18M10 6.2c.6-.1 1.3-.2 2-.2 6.4 0 10 6 10 6a16 16 0 0 1-2.4 2.9M6.5 7.5A16 16 0 0 0 2 12s3.6 6 10 6c1.5 0 2.9-.3 4.1-.9"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="auth-field" id="auth-confirm-field" hidden>
+              <label for="auth-confirmation">Nhập lại mật khẩu</label>
+              <div class="auth-password">
+                <input id="auth-confirmation" type="password" disabled minlength="8" maxlength="128" autocomplete="new-password">
+                <button class="auth-eye" id="auth-confirmation-toggle" type="button" aria-label="Hiện ô nhập lại mật khẩu" aria-pressed="false" aria-controls="auth-confirmation">
+                  <svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.6"/></svg>
+                  <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 18 18M10 6.2c.6-.1 1.3-.2 2-.2 6.4 0 10 6 10 6a16 16 0 0 1-2.4 2.9M6.5 7.5A16 16 0 0 0 2 12s3.6 6 10 6c1.5 0 2.9-.3 4.1-.9"/></svg>
+                </button>
+              </div>
+            </div>
+            <button class="button auth-primary" id="auth-submit" type="submit">
+              <span id="auth-submit-label">Đăng nhập</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+            </button>
+            <a class="auth-recovery" id="auth-recovery" href="/forgot-password.html">Quên mật khẩu?</a>
+          </div>
+          <p class="auth-result" id="auth-result" role="status" tabindex="-1" hidden></p>
+        </form>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="appConsent" class="gate portal-consent" aria-labelledby="consentTitle">
+            <div class="portal-consent-body">
                 <h2 id="consentTitle">Cho phép BreastCare truy cập?</h2>
                 <p id="consentDescription">BreastCare cần thông tin để nhận diện tài khoản của bạn.</p>
                 <ul class="identity-permissions">
@@ -146,11 +615,290 @@
                     <li>Mã tài khoản</li>
                 </ul>
                 <p id="consentError" class="identity-message" role="alert" data-error="true" hidden></p>
-                <div class="identity-consent-actions">
-                    <button class="identity-action quiet" type="button" data-decision="deny" autofocus>Từ chối</button>
-                    <button class="identity-action primary" type="button" data-decision="allow">Cho phép</button>
+                <div class="portal-consent-actions">
+                    <button class="button subtle" type="button" data-decision="deny" autofocus>Từ chối</button>
+                    <button class="button" type="button" data-decision="allow">Cho phép</button>
                 </div>
             </div>
         </dialog>
-    </body>
+  <dialog class="gate qr-view" id="qr-view" aria-label="Mã QR của Lê Thanh Thảo">
+    <form method="dialog"><button type="submit" class="gate-close" aria-label="Đóng mã QR" autofocus>×</button></form>
+    <img id="qr-enlarged" width="2560" height="2560" alt="Mã QR của Lê Thanh Thảo">
+  </dialog>
+  <script>
+    const portrait = document.querySelector('.portrait');
+    document.querySelector('#student-photo').src = portrait.src;
+
+    const root = document.documentElement;
+    const themeToggle = document.querySelector('#theme-toggle');
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const header = document.querySelector('.header');
+    const hero = document.querySelector('.hero');
+    const heroStage = hero.querySelector('.hero-stage');
+    const canvas = document.querySelector('#hero-sky');
+    const sky = canvas.getContext('2d');
+    const starPositions = Array.from({ length: 96 }, (_, i) => ({
+      x: (i * .618034 + .081) % 1,
+      y: (i * .414214 + .037) % 1,
+      size: .4 + (i % 5) * .22,
+      opacity: .16 + (i % 7) * .09
+    }));
+    let skyWidth = 0;
+    let skyHeight = 0;
+    let skyFrame;
+    let skyEpoch = performance.now();
+    let heroVisible = true;
+    let sceneFrame = 0;
+    let sceneDepth;
+    let sceneTravel;
+    let headerHeight;
+
+    function moveScene() {
+      sceneFrame = 0;
+      const progress = reduceMotion.matches ? 0 : (headerHeight - hero.getBoundingClientRect().top) / sceneTravel;
+      const depth = Math.max(0, Math.min(1, progress)).toFixed(4);
+      if (depth === sceneDepth) return;
+      heroStage.style.setProperty('--depth', depth);
+      sceneDepth = depth;
+    }
+
+    function queueScene() {
+      if (!sceneFrame) sceneFrame = requestAnimationFrame(moveScene);
+    }
+
+    function measureScene() {
+      headerHeight = header.offsetHeight;
+      hero.style.setProperty('--header-height', headerHeight + 'px');
+      sceneTravel = Math.max(hero.offsetHeight - heroStage.offsetHeight, heroStage.offsetHeight * .38, 1);
+      queueScene();
+    }
+
+    function drawSky(now) {
+      if (!sky || !skyWidth || !skyHeight) return;
+      const dark = root.dataset.theme === 'dark';
+      sky.clearRect(0, 0, skyWidth, skyHeight);
+      for (const { x, y, size, opacity } of starPositions) {
+        sky.fillStyle = dark ? `rgba(220,239,255,${opacity})` : `rgba(87,118,79,${opacity * .34})`;
+        sky.beginPath();
+        sky.arc(x * skyWidth, y * skyHeight * .63, size, 0, Math.PI * 2);
+        sky.fill();
+      }
+      if (!dark || reduceMotion.matches || document.hidden || !heroVisible) return;
+      const time = (now - skyEpoch) / 1000;
+      for (const [delay, startX, startY, length] of [[.1, .16, .02, .2], [.6, .36, .08, .15], [1.4, .04, .2, .12], [4.5, .25, .15, .18]]) {
+        const age = (time - delay + 9) % 9;
+        if (age > 1.6) continue;
+        const progress = age / 1.6;
+        const x = (startX + progress * .64) * skyWidth;
+        const y = (startY + progress * .34) * skyHeight;
+        const tail = Math.min(skyWidth * length, 185);
+        const alpha = Math.sin(Math.PI * progress);
+        const trail = sky.createLinearGradient(x - tail, y - tail * .38, x, y);
+        trail.addColorStop(0, 'transparent');
+        trail.addColorStop(.76, `rgba(153,208,255,${alpha * .5})`);
+        trail.addColorStop(1, `rgba(236,251,255,${alpha})`);
+        sky.beginPath();
+        sky.moveTo(x - tail, y - tail * .38);
+        sky.lineTo(x, y);
+        sky.strokeStyle = trail;
+        sky.lineWidth = 1.5;
+        sky.stroke();
+      }
+      skyFrame = requestAnimationFrame(drawSky);
+    }
+
+    function refreshSky() {
+      cancelAnimationFrame(skyFrame);
+      drawSky(performance.now());
+    }
+
+    function resizeSky() {
+      if (!sky) return;
+      skyWidth = canvas.clientWidth;
+      skyHeight = canvas.clientHeight;
+      const ratio = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = Math.round(skyWidth * ratio);
+      canvas.height = Math.round(skyHeight * ratio);
+      sky.setTransform(ratio, 0, 0, ratio, 0, 0);
+      refreshSky();
+    }
+
+    function syncTheme() {
+      const dark = root.dataset.theme === 'dark';
+      themeToggle.setAttribute('aria-pressed', String(dark));
+      themeColor.content = dark ? '#101a2f' : '#f9f8f1';
+      skyEpoch = performance.now();
+      refreshSky();
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = theme;
+      try { localStorage.setItem('identity-center-theme', theme); } catch {}
+      syncTheme();
+    });
+    const sceneObserver = new ResizeObserver(measureScene);
+    sceneObserver.observe(header);
+    sceneObserver.observe(heroStage);
+    window.addEventListener('scroll', queueScene, { passive: true });
+    reduceMotion.addEventListener('change', measureScene);
+    new ResizeObserver(resizeSky).observe(heroStage);
+    new IntersectionObserver(([entry]) => {
+      heroVisible = entry.isIntersecting;
+      refreshSky();
+    }).observe(canvas);
+    document.addEventListener('visibilitychange', refreshSky);
+    reduceMotion.addEventListener('change', refreshSky);
+    measureScene();
+    resizeSky();
+    syncTheme();
+
+    const navLinks = [...document.querySelectorAll('.nav a')];
+    const sections = navLinks.map(link => document.querySelector(link.hash));
+    function highlightSection() {
+      const threshold = document.querySelector('.header').offsetHeight + 28;
+      const current = sections.findLast(section => section.getBoundingClientRect().top <= threshold) ?? sections[0];
+      for (const link of navLinks) {
+        if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    window.addEventListener('scroll', highlightSection, { passive: true });
+    window.addEventListener('resize', highlightSection);
+    highlightSection();
+
+    const flipButton = document.querySelector('#flip-card');
+    const autoFlipButton = document.querySelector('#toggle-auto-flip');
+    const card = document.querySelector('#student-card');
+    const cardScene = card.closest('.card-scene');
+    const cardDrop = cardScene.querySelector('.card-drop');
+    const cardAssembly = cardScene.querySelector('.card-assembly');
+    const front = document.querySelector('#card-front');
+    const back = document.querySelector('#card-back');
+    const cardStatus = document.querySelector('#card-status');
+    const qrButton = document.querySelector('#show-qr');
+    const qrView = document.querySelector('#qr-view');
+    const qrEnlarged = document.querySelector('#qr-enlarged');
+    const finePointer = matchMedia('(hover: hover)');
+    const flipInterval = 5000;
+    let autoFlip = !reduceMotion.matches;
+    let cardVisible = false;
+    let flipTimer;
+    let dropAnimation;
+
+    function flipCard(announce = false) {
+      const flipped = card.classList.toggle('is-flipped');
+      front.inert = flipped;
+      back.inert = !flipped;
+      if (flipped) front.setAttribute('aria-hidden', 'true');
+      else front.removeAttribute('aria-hidden');
+      if (flipped) back.removeAttribute('aria-hidden');
+      else back.setAttribute('aria-hidden', 'true');
+      if (announce) cardStatus.textContent = flipped ? 'Đang xem mặt sau có mã QR.' : 'Đang xem mặt trước của thẻ sinh viên.';
+    }
+
+    function scheduleFlip(delay = flipInterval) {
+      clearTimeout(flipTimer);
+      const playing = autoFlip && cardVisible && !document.hidden && !qrView.open &&
+        !cardAssembly.matches(':focus-within') && !(finePointer.matches && cardAssembly.matches(':hover'));
+      cardScene.classList.toggle('is-playing', playing);
+      if (!playing) return;
+      flipTimer = setTimeout(() => {
+        flipCard();
+        scheduleFlip();
+      }, delay);
+    }
+
+    function setAutoFlip(enabled) {
+      autoFlip = enabled;
+      autoFlipButton.textContent = enabled ? 'Dừng tự lật' : 'Bật tự lật';
+      scheduleFlip();
+    }
+
+    const cardObserver = new IntersectionObserver(([entry]) => {
+      const visible = entry.intersectionRatio >= .22;
+      if (visible === cardVisible) return;
+      cardVisible = visible;
+      dropAnimation?.cancel();
+      if (visible && !reduceMotion.matches) {
+        dropAnimation = cardDrop.animate([
+          { transform: 'translateY(-225px) rotate(-7deg)', opacity: 0 },
+          { transform: 'translateY(12px) rotate(3deg)', opacity: 1, offset: .68 },
+          { transform: 'translateY(-5px) rotate(-1.5deg)', opacity: 1, offset: .86 },
+          { transform: 'translateY(0) rotate(0deg)', opacity: 1 }
+        ], { duration: 1050, easing: 'cubic-bezier(.25,.65,.38,1)' });
+      }
+      scheduleFlip(2800);
+    }, { threshold: .22 });
+    cardObserver.observe(cardScene);
+
+    flipButton.addEventListener('click', () => {
+      setAutoFlip(false);
+      flipCard(true);
+    });
+    autoFlipButton.addEventListener('click', () => setAutoFlip(!autoFlip));
+    cardAssembly.addEventListener('pointerenter', () => scheduleFlip());
+    cardAssembly.addEventListener('pointerleave', () => scheduleFlip());
+    cardAssembly.addEventListener('focusin', () => scheduleFlip());
+    cardAssembly.addEventListener('focusout', () => queueMicrotask(scheduleFlip));
+    document.addEventListener('visibilitychange', () => scheduleFlip());
+    reduceMotion.addEventListener('change', () => {
+      if (reduceMotion.matches) {
+        dropAnimation?.cancel();
+        setAutoFlip(false);
+      }
+    });
+    qrButton.addEventListener('click', () => {
+      qrEnlarged.src = document.querySelector('#card-qr').src;
+      qrView.showModal();
+      scheduleFlip();
+    });
+    qrView.addEventListener('close', () => {
+      qrButton.focus();
+      scheduleFlip();
+    });
+    setAutoFlip(autoFlip);
+
+    const tabs = [...document.querySelectorAll('.project-tab')];
+    const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+    let selected = 1;
+    let panelAnimation;
+    function selectProject(index) {
+      if (index === selected) return;
+      const forward = index > selected;
+      panelAnimation?.cancel();
+      tabs[selected].setAttribute('aria-selected', 'false');
+      tabs[selected].tabIndex = -1;
+      panels[selected].hidden = true;
+      selected = index;
+      tabs[selected].setAttribute('aria-selected', 'true');
+      tabs[selected].tabIndex = 0;
+      panels[selected].hidden = false;
+      if (reduceMotion.matches) return;
+      const from = forward ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)';
+      panelAnimation = panels[selected].querySelector('.project-art').animate(
+        [{ clipPath: from }, { clipPath: 'inset(0 0 0 0)' }],
+        { duration: 480, easing: 'cubic-bezier(.65,0,.25,1)' }
+      );
+    }
+    const tablist = document.querySelector('.project-tabs');
+    tablist.addEventListener('click', event => {
+      const tab = event.target.closest('.project-tab');
+      if (tab) selectProject(tabs.indexOf(tab));
+    });
+    tablist.addEventListener('keydown', event => {
+      const move = { ArrowLeft: -1, ArrowRight: 1 };
+      let index;
+      if (event.key === 'Home') index = 0;
+      else if (event.key === 'End') index = tabs.length - 1;
+      else if (event.key in move) index = (selected + move[event.key] + tabs.length) % tabs.length;
+      else return;
+      event.preventDefault();
+      selectProject(index);
+      tabs[index].focus();
+    });
+
+  </script>
+</body>
 </html>
