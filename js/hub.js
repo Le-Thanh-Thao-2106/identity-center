@@ -6,6 +6,8 @@ const logoutButton = document.getElementById("logoutButton");
 const openBreastCare = document.getElementById("openBreastCare");
 const consent = document.getElementById("appConsent");
 const consentButtons = [...consent.querySelectorAll("button[data-decision]")];
+const openDa1 = document.getElementById("openDa1");
+openDa1.href = DA1_WEB + "/auth/launch";
 const openDa3 = document.getElementById("openDa3");
 const da3Entry = openDa3.href;
 let launchPending = false;
@@ -74,26 +76,29 @@ async function finishLaunch(attempt, decision) {
     const token = portalToken();
     launchPending = true;
     consentButtons.forEach((button) => (button.disabled = true));
-    openBreastCare.setAttribute("aria-disabled", "true");
-    document.getElementById("consentError").hidden = true;
+    const isDa1 = attempt.app === "da1";
     const isDa3 = attempt.app === "da3";
-    const appName = isDa3 ? "DA3" : "BreastCare";
+    const isBreastCare = attempt.app === "breastcare";
+    const appName = isDa1 ? "Iris-SVM" : isDa3 ? "DA3" : "BreastCare";
+    const launchLink = isDa1 ? openDa1 : isDa3 ? openDa3 : openBreastCare;
+    launchLink.setAttribute("aria-disabled", "true");
+    document.getElementById("consentError").hidden = true;
     document.getElementById("consentTitle").textContent = `Cho phép ${appName} truy cập?`;
     document.getElementById("consentDescription").textContent = `${appName} cần mã tài khoản và tên hiển thị của bạn.`;
-    document.getElementById("consentProfile").textContent = isDa3 ? "Tên hiển thị" : "Họ tên và email";
+    document.getElementById("consentProfile").textContent = isBreastCare ? "Họ tên và email" : "Tên hiển thị";
     if (!consent.open) showHubMessage(`Đang mở ${appName}…`);
 
     try {
-        const data = await portalRequest(isDa3 ? "portal/da3/launch" : "portal/launch", {
+        const data = await portalRequest(isBreastCare ? "portal/launch" : "portal/" + attempt.app + "/launch", {
             token,
-            body: isDa3
+            body: !isBreastCare
                 ? { code_challenge: attempt.codeChallenge, decision }
                 : { app: attempt.app, code_challenge: attempt.codeChallenge, decision },
         });
         if (token !== portalToken()) return;
 
         if (data.allowed === true && HANDOFF_VALUE.test(data.authorization_code)) {
-            const profile = data.profile || (isDa3 ? null : readPortalProfile());
+            const profile = isBreastCare ? data.profile || readPortalProfile() : null;
             if (profile) {
                 profile.permissions = { ...profile.permissions, breastcare: true };
                 savePortalProfile(profile, token);
@@ -102,12 +107,12 @@ async function finishLaunch(attempt, decision) {
                 code: data.authorization_code,
                 state: attempt.state,
             });
-            const callback = isDa3 ? `${attempt.origin}/auth/callback` : `${BREASTCARE_WEB}/launch.html`;
+            const callback = isBreastCare ? BREASTCARE_WEB + "/launch.html" : attempt.origin + "/auth/callback";
             location.replace(`${callback}#${result}`);
             return;
         }
         if (data.allowed !== false) {
-            throw new Error("Mã truy cập không hợp lệ. Vui lòng mở lại BreastCare.");
+            throw new Error("Mã truy cập không hợp lệ. Vui lòng mở lại đồ án.");
         }
 
         const profile =
@@ -115,7 +120,7 @@ async function finishLaunch(attempt, decision) {
             readPortalProfile() ||
             (await portalRequest("portal/profile", { token }));
         if (token !== portalToken()) return;
-        if (decision === "deny" && !isDa3) {
+        if (decision === "deny" && isBreastCare) {
             profile.permissions = { ...profile.permissions, breastcare: false };
         }
         savePortalProfile(profile, token);
@@ -125,7 +130,7 @@ async function finishLaunch(attempt, decision) {
             clearLaunch();
             if (consent.open) consent.close();
             showHubMessage(`Bạn đã từ chối quyền truy cập của ${appName}.`);
-            (isDa3 ? openDa3 : openBreastCare).focus();
+            launchLink.focus();
         } else {
             showHubMessage("");
             if (!consent.open) consent.showModal();
@@ -135,7 +140,7 @@ async function finishLaunch(attempt, decision) {
     } finally {
         launchPending = false;
         consentButtons.forEach((button) => (button.disabled = false));
-        openBreastCare.removeAttribute("aria-disabled");
+        launchLink.removeAttribute("aria-disabled");
     }
 }
 
@@ -167,7 +172,7 @@ async function showPortal() {
     }
 }
 
-for (const link of [openBreastCare, openDa3]) {
+for (const link of [openDa1, openBreastCare, openDa3]) {
     link.addEventListener("click", (event) => {
         if (launchPending) event.preventDefault();
     });

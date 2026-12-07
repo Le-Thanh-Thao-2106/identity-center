@@ -13,7 +13,8 @@ const profileSubmitLabel = document.getElementById("auth-submit-label");
 const profileRecovery = document.getElementById("auth-recovery");
 const profileAuthStatus = document.getElementById("auth-result");
 const profileModes = [...profileAuth.querySelectorAll("[data-auth-mode]")];
-const profileProjects = { da2: "BreastCare SVM", da3: "Dự báo PM2.5" };
+const profileProjects = {
+    da1: "Iris-SVM", da2: "BreastCare SVM", da3: "Dự báo PM2.5" };
 let profileMode;
 let profileOpener;
 let profileProjectName;

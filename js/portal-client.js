@@ -1,5 +1,7 @@
 const BREASTCARE_WEB = "https://breast-cancer-da2.onrender.com";
 const BREASTCARE_API = "https://breast-cancer-da2-api.onrender.com";
+const DA1_WEB = "https://iris-svm-final-1.onrender.com";
+const DA1_LOCAL_WEB = "http://localhost:3000";
 const DA3_WEB = "https://da3-beijing-forecast.onrender.com";
 const DA3_LOCAL_WEB = "http://127.0.0.1:8100";
 const PORTAL_SESSION_KEY = "identity_portal_token";
@@ -16,6 +18,7 @@ function appHandoff() {
     if (!state || !codeChallenge || !HANDOFF_VALUE.test(state) || !HANDOFF_VALUE.test(codeChallenge)) return null;
     if (app === "breastcare") return { app, state, codeChallenge };
     const origin = params.get("origin");
+    if (app === "da1" && [DA1_WEB, DA1_LOCAL_WEB].includes(origin)) return { app, state, codeChallenge, origin };
     if (app === "da3" && [DA3_WEB, DA3_LOCAL_WEB].includes(origin)) return { app, state, codeChallenge, origin };
     return null;
 }
