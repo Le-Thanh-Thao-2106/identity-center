@@ -30,8 +30,8 @@
       --surface-hover: #eaf0d7;
       --projects: #eeeee2;
       --hero-sky: radial-gradient(ellipse at 77% 50%, #dce9c6, transparent 59%), linear-gradient(128deg, #f6f7e9, #e6edd8);
-      --width: 1280px;
-      --gutter: clamp(20px, 5vw, 78px);
+      --width: 1680px;
+      --gutter: clamp(20px, 3.9vw, 65px);
       color: var(--ink);
       background: var(--page);
       font-family: "Segoe UI", system-ui, sans-serif;
@@ -210,36 +210,77 @@
     .qr-button img, .qr-view img { display: block; width: 100%; height: auto; }
     .qr-caption { text-align: center; color: #446452; font-size: 13px; }
     .card-footer { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 15px; }
-    .projects { padding-block: clamp(60px, 8vw, 106px); background: var(--projects); border-block: 1px solid var(--line); }
-    .project-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 26px; margin-bottom: 29px; }
-    .project-heading .section-title { margin-bottom: 0; }
-    .project-heading > p { max-width: 36ch; color: var(--muted); line-height: 1.55; }
-    .project-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
-    .project-tab {
-      min-height: 125px; position: relative; display: grid; align-content: space-between; gap: 16px; text-align: left;
-      border: 1px solid #4460414f; border-radius: 14px; padding: 17px 16px; background: var(--project-color);
-      box-shadow: 0 7px 11px #2a4b3510; transition: transform .24s, box-shadow .24s, border-color .24s;
+    .projects { padding-block: clamp(55px, 7vw, 100px); background: var(--projects); border-block: 1px solid var(--line); }
+    .project-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 14px 32px; margin-bottom: 24px; }
+    .project-heading .section-title { margin: 8px 0 0; }
+    .project-heading > p { max-width: 37ch; color: var(--muted); line-height: 1.55; }
+    .project-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .project-tab { text-align: left; min-width: 0; min-height: 70px; padding: 10px 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); transition: background .18s, border-color .18s; }
+    .project-tab:hover { background: var(--surface-hover); }
+    .project-tab[aria-selected="true"] { border-color: var(--accent); background: var(--surface-hover); box-shadow: inset 0 -3px var(--accent); }
+    .project-tab span { display: block; color: var(--muted); font-size: 11px; font-weight: 750; letter-spacing: .13em; }
+    .project-tab strong { display: block; margin-top: 4px; line-height: 1.2; font-size: 15px; overflow-wrap: anywhere; }
+    .project-details { position: relative; }
+    .project-panel { --case-rgb: 175, 165, 247; --case-spot: #b8acf7; --case-dark: #271d46; }
+    .project-panel[data-case="da2"] { --case-rgb: 100, 223, 174; --case-spot: #9ceccb; --case-dark: #10352f; }
+    .project-panel[data-case="da3"] { --case-rgb: 118, 182, 255; --case-spot: #a5d1ff; --case-dark: #142e57; }
+    .project-panel[data-case="da4"] { --case-rgb: 247, 173, 139; --case-spot: #ffc4a7; --case-dark: #482b3b; }
+    .exhibit {
+      min-height: 394px; padding: clamp(24px, 4vw, 55px); position: relative; display: grid; align-items: center;
+      grid-template-columns: .94fr 1.06fr; gap: clamp(12px, 4vw, 55px); overflow: hidden; isolation: isolate;
+      border: 1px solid #9eb6d653; border-radius: 22px; color: #f5f8ff;
+      background: radial-gradient(ellipse at 77% 54%, rgba(var(--case-rgb), .23), transparent 53%), linear-gradient(120deg, #101928 5%, var(--case-dark));
     }
-    .project-tab:hover { transform: translateY(-3px); box-shadow: 0 10px 16px #2a4b3525; }
-    .project-tab[aria-selected="true"] { border: 2px solid var(--green); padding: 16px 15px; box-shadow: 0 8px 0 #2a4b3522; }
-    .project-tab[aria-selected="true"] .tab-arrow { background: var(--green); color: #fff; }
-    .project-tab strong { padding-right: 29px; line-height: 1.15; font-size: clamp(16px, 1.6vw, 22px); letter-spacing: -.035em; }
-    .project-tab .tab-arrow { position: absolute; right: 12px; top: 12px; display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; background: #f9f8f17d; }
-    .project-details { margin-top: 20px; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: var(--surface); }
-    :root[data-theme="dark"] .project-tab { color: #26382e; }
-    :root[data-theme="dark"] .project-tab .eyebrow { color: #405348; }
-    :root[data-theme="dark"] .project-tab[aria-selected="true"] .tab-arrow { background: #254a38; }
-    .project-panel { display: grid; grid-template-columns: minmax(220px, .8fr) 1fr; align-items: stretch; }
-    .project-art { min-height: 270px; isolation: isolate; position: relative; overflow: hidden; display: grid; place-items: center; background: var(--project-color); }
-    .project-art::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, #24382d42 1px, transparent 1.6px) 0 0 / 19px 19px; opacity: .55; }
-    .project-art .art-word { font-size: clamp(72px, 10vw, 152px); font-weight: 850; letter-spacing: -.1em; line-height: 1; color: #fff9; }
-    .project-art svg { position: absolute; width: min(55%, 224px); height: auto; color: #244535; filter: drop-shadow(0 10px 21px #24453532); }
-    .project-copy { padding: clamp(24px, 4vw, 49px); }
-    .project-copy h3 { font-size: clamp(26px, 4vw, 48px); line-height: 1.05; letter-spacing: -.062em; margin-top: 8px; }
-    .project-copy p:not(.eyebrow) { color: var(--muted); line-height: 1.6; margin-top: 12px; max-width: 53ch; }
-    .project-copy ul { margin: 12px 0 0; padding-left: 19px; color: var(--muted); line-height: 1.6; }
-    .project-copy .button { margin-top: 20px; }
-    .project-copy .unavailable { font-size: 14px; }
+    .exhibit::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle, #cadcff 1px, transparent 1.4px) 0 0 / 26px 26px; opacity: .15; mask-image: linear-gradient(90deg, transparent 20%, #000); }
+    .exhibit-copy { position: relative; z-index: 1; }
+    .exhibit .eyebrow { color: var(--case-spot); }
+    .exhibit h3 { font: 700 clamp(34px, 5vw, 70px)/1.03 "Trebuchet MS", Arial, sans-serif; letter-spacing: -.055em; margin: 13px 0; text-wrap: balance; }
+    .exhibit-summary { color: #d6e3ee; line-height: 1.58; max-width: 41ch; }
+    .exhibit-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 23px; }
+    .exhibit-actions .case-open { color: #101e27; background: var(--case-spot); border: 1px solid var(--case-spot); }
+    .exhibit-actions .case-open:hover { background: #f5f9ff; }
+    .exhibit-actions .case-jump { background: #111c2e5c; color: #f0f5fd; border: 1px solid #b9d6f06b; }
+    .exhibit-actions .case-jump:hover { background: #314562; }
+    .case-pending { color: #e3e9f4; font-size: 14px; }
+    .exhibit-art { display: grid; place-items: center; min-width: 0; position: relative; min-height: 235px; perspective: 850px; }
+    .exhibit-art::before, .exhibit-art::after { content: ""; position: absolute; width: 91%; height: 82%; border: 1px solid rgba(var(--case-rgb), .26); border-radius: 50%; transform: rotate(-14deg); }
+    .exhibit-art::after { width: 113%; height: 98%; border-style: dashed; opacity: .57; }
+    .case-visual {
+      width: min(91%, 395px); min-width: 0; position: relative; z-index: 1; padding: 14px; border: 1px solid rgba(var(--case-rgb), .61);
+      border-radius: 16px; background: linear-gradient(152deg, #263b52, #102131 58%); color: var(--case-spot);
+      transform: rotateY(-12deg) rotateX(8deg) rotateZ(-5deg); box-shadow: 14px 22px 0 #0a1424a8, 0 22px 58px rgba(var(--case-rgb), .21);
+    }
+    .case-visual header { display: flex; align-items: center; justify-content: space-between; gap: 7px; font-size: 10px; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; }
+    .display-dots { width: 29px; height: 8px; background: radial-gradient(circle, var(--case-spot) 2px, transparent 2.6px) left center / 9px 8px repeat-x; opacity: .7; }
+    .case-visual svg { display: block; width: 100%; height: auto; margin-top: 10px; border: 1px solid #aacbec32; border-radius: 8px; background: #0a1526; }
+    .case-visual p { margin-top: 9px; color: #c6d6e8; font-size: 11px; }
+    .case-outline { color: var(--case-spot); display: grid; place-items: center; z-index: 1; width: min(70%, 230px); aspect-ratio: 1.4; transform: rotate(-7deg); background: #132136b3; border: 1px solid rgba(var(--case-rgb), .6); border-radius: 15px; box-shadow: 12px 13px 0 #1018298a; font: 700 clamp(35px, 6vw, 80px)/1 "Trebuchet MS", Arial, sans-serif; }
+    .project-controls { position: absolute; right: 15px; top: 15px; z-index: 5; display: flex; align-items: center; gap: 7px; color: #f5f8ff; }
+    .project-controls button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #bcd4ec7c; border-radius: 50%; background: #121e32ef; color: inherit; font-size: 20px; }
+    .project-controls button:hover { background: #344960; }
+    .project-controls button:focus-visible, .exhibit-actions a:focus-visible { outline-color: #d9ebff; }
+    .project-count { color: #d3ddec; padding-inline: 4px; font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .project-pixels { position: absolute; top: 0; left: 0; z-index: 4; width: 100%; border-radius: 22px; pointer-events: none; }
+    .case-body { display: grid; grid-template-columns: 1.55fr .85fr; align-items: start; gap: 15px; margin-top: 16px; }
+    .case-card { min-width: 0; padding: clamp(20px, 3.2vw, 36px); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; scroll-margin-top: 110px; }
+    .case-card h4 { margin: 0 0 15px; font-size: clamp(21px, 2.4vw, 29px); line-height: 1.12; letter-spacing: -.037em; }
+    .case-card h5 { margin: 0 0 9px; font-size: 16px; }
+    .case-card p, .case-card li, .case-facts dd { color: var(--muted); line-height: 1.65; overflow-wrap: anywhere; }
+    .case-card p + p { margin-top: 13px; }
+    .case-features { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 16px; }
+    .case-features ul { margin: 0; padding-left: 20px; }
+    .case-features li + li { margin-top: 5px; }
+    .case-facts div { border-top: 1px solid var(--line); padding-block: 11px; }
+    .case-facts dt { font-weight: 700; margin-bottom: 2px; }
+    @media (max-width: 720px) {
+      .project-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .exhibit { grid-template-columns: 1fr; min-height: 0; padding-top: 72px; gap: 17px; }
+      .exhibit-art { min-height: 165px; padding-bottom: 11px; }
+      .case-visual { width: min(79%, 295px); transform: rotate(-3deg); }
+      .case-outline { width: min(65%, 170px); }
+      .case-body { grid-template-columns: 1fr; }
+      .project-controls { right: 11px; top: 11px; }
+    }
     .footer { padding-block: 25px; display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 14px; }
     .gate {
       width: min(calc(100% - 32px), 470px); max-height: calc(100% - 32px); padding: 27px;
@@ -379,6 +420,145 @@
       .hero { min-height: auto; }
       .hero-stage { position: relative; top: auto; }
     }
+    .about-text > p + p {margin-top:13px}
+    .contacts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .contacts .contact {display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px;background:var(--surface);transition:transform .3s,border-color .3s,background .3s}
+    .contacts .contact:is(:hover,:focus-visible) {transform:translateY(-4px);border-color:var(--accent);background:var(--surface-hover)}
+    .contact-icon,.skill-icon {display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:var(--surface-hover);color:var(--accent)}
+    .contact-icon svg,.skill-icon svg {width:20px;height:20px}
+    .contact-copy {display:grid;gap:3px;line-height:1.3}
+    .contact-copy small {color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+    .contact-arrow {transition:transform .3s}
+    .contact:is(:hover,:focus-visible) .contact-arrow {transform:translate(3px,-3px)}
+    .about {
+      --about-glow: #a4cb8b52;
+      --profile-color-start: #145447;
+      --profile-color-end: #275996;
+      position: relative;
+      isolation: isolate;
+      padding-block: clamp(26px, 3.7vw, 56px);
+      background: radial-gradient(ellipse at 13% 50%, var(--about-glow), transparent 46%), var(--page);
+    }
+    :root[data-theme="dark"] .about {
+      --about-glow: #387baa3b;
+      --profile-color-start: #a6f1d5;
+      --profile-color-end: #b4c8ff;
+    }
+    .about-grid {grid-template-columns:minmax(245px,.68fr) minmax(0,1.32fr);gap:clamp(24px,5vw,74px)}
+    .about-text {min-width:0;container-type:inline-size}
+    #about-title {font-size:clamp(28px,8.2cqi,61px);margin:8px 0 13px}
+    .profile-name {
+      white-space:nowrap;
+      color:var(--profile-color-start);
+      background:linear-gradient(105deg,var(--profile-color-start) 8%,var(--profile-color-end) 48%,var(--profile-color-start) 84%) 0/220% 100%;
+      background-clip:text;
+      -webkit-text-fill-color:transparent;
+      animation:profile-name-color 5.5s ease-in-out infinite alternate;
+    }
+    @keyframes profile-name-color {to{background-position:100%}}
+    .about-text > p:not(.eyebrow) {max-width:73ch;font-size:clamp(14px,1.35vw,17px);line-height:1.52}
+    .about-text > p + p {margin-top:8px}
+    .about .study-path {grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+    .about .study-path li {display:block;padding:9px 10px;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
+    .about .study-path li::after {display:none}
+    .about .study-path span {display:none}
+    .about .study-path strong {font-size:13px}
+    .about .study-path p {font-size:12px}
+    .about .contacts {margin-top:12px}
+    .about .lanyard {height:clamp(88px,16svh,133px)}
+    .card-scene {position:relative;isolation:isolate}
+    .card-scene::before,.card-scene::after {
+      content:"";
+      position:absolute;
+      pointer-events:none;
+      z-index:-1;
+      inset:10% -17% 12%;
+      border-radius:50%;
+    }
+    .card-scene::before {background:radial-gradient(ellipse,var(--about-glow),transparent 68%);animation:badge-glow 4s ease-in-out infinite alternate paused}
+    .card-scene::after {border:1px dashed color-mix(in srgb,var(--accent) 37%,transparent);transform:rotate(-28deg)}
+    .card-scene.is-playing::before {animation-play-state:running}
+    @keyframes badge-glow {from{opacity:.5;transform:scale(.95)}to{opacity:1;transform:scale(1.16)}}
+
+    .skills {margin-top:13px;border-top:1px solid var(--line);padding-top:6px}
+    .skills-heading {display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .skills-heading h3 {margin:0;font-size:14px}
+    .skills-toggle {min-height:44px;padding:0 9px;color:var(--muted);font-size:12px;border:0;background:transparent;cursor:pointer}
+    .skills-toggle:hover {color:var(--ink)}
+    .skills-toggle[hidden] {display:none}
+    .skills-window {overflow:hidden}
+    .skill-list {list-style:none;display:flex;flex-wrap:wrap;padding:0;margin:0;gap:6px}
+    .skills.is-gliding .skills-window {overflow:clip;mask-image:linear-gradient(90deg,#000 0 96%,transparent)}
+    .skills.is-gliding .skill-list {flex-wrap:nowrap;width:max-content;animation:skills-glide 12s cubic-bezier(.4,0,.6,1) infinite alternate}
+    .skills-window:hover .skill-list,.skills.is-paused .skill-list {animation-play-state:paused}
+    @keyframes skills-glide {0%,9%{transform:translateX(0)}91%,100%{transform:translateX(var(--skill-travel))}}
+    .skill-list li {flex:none;display:flex;align-items:center;gap:6px;padding:5px 8px 5px 5px;background:var(--surface);border:1px solid var(--line);border-radius:9px;font-size:12px;white-space:nowrap}
+    .skill-list small {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    .skill-icon {width:24px;height:24px;border-radius:5px;background:#f5f9fd;color:var(--tool)}
+    .skill-icon svg {width:16px;height:16px;fill:currentColor}
+
+    .project-details {scroll-margin-block-start:clamp(85px, 9vw, 110px)}
+    .message-section h2 {margin:0;font-size:clamp(23px,9.5cqi,46px);line-height:1.12;letter-spacing:-.045em}
+    .message-section p {margin:0;color:var(--muted);line-height:1.6}
+    .message-layout > :first-child {container-type:inline-size}
+
+    .gallery {position:relative;isolation:isolate;overflow:clip;color:#f0f6ff;background:#0e1628;border:1px solid #94bed776;border-radius:clamp(18px,3vw,32px);padding:clamp(16px,3vw,30px);margin-bottom:22px}
+    .gallery-light {position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit;box-shadow:inset 0 0 2px #e3faffbd,inset 0 0 22px #9fc0eb31;z-index:-1}
+    .gallery-light i {position:absolute;inset:-35%;opacity:.55;animation:gallery-light 20s linear infinite;background:conic-gradient(from 25deg,transparent 0 27%,var(--edge) 37%,transparent 51%)}
+    .gallery-light i:nth-child(1) {--edge:#77bad759}
+    .gallery-light i:nth-child(2) {--edge:#61c8a659;animation-duration:29s;animation-delay:-12s;animation-direction:reverse}
+    .gallery-light i:nth-child(3) {--edge:#b982e886;animation-duration:23s;animation-delay:-9s}
+    @keyframes gallery-light {to{transform:rotate(1turn)}}
+    .gallery-bar,.gallery-caption {display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .gallery-bar {font:500 clamp(10px,1.1vw,13px)/1.4 ui-monospace,Consolas,monospace;color:#c8d8ec}
+    .gallery-bar span:first-child {color:#b1f3da}
+    .gallery .project-tabs {position:relative;display:block;height:clamp(220px,30vw,345px);margin:6px 0 0;touch-action:pan-y;user-select:none}
+    .gallery .project-tab {position:absolute;top:20px;left:50%;width:clamp(118px,22%,235px);height:calc(100% - 55px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;align-items:start;gap:9px;text-align:left;padding:clamp(10px,1.5vw,18px);color:#f7fbff;background:linear-gradient(155deg,var(--poster-top),#0d1729 78%);border:1px solid color-mix(in srgb,var(--poster) 55%,transparent);border-radius:15px;overflow:hidden;transform:translate(calc(-50% + var(--rail-x)),var(--rail-y)) rotate(var(--rail-angle)) scale(var(--rail-scale));transform-origin:50% 20%;transition:box-shadow .28s,border-color .28s;box-shadow:0 15px 24px #05091480;z-index:var(--rail-z)}
+    .gallery .project-tab:is(:hover,[aria-selected="true"]) {border-color:var(--poster);box-shadow:0 16px 30px #040914a0,0 0 26px color-mix(in srgb,var(--poster) 30%,transparent)}
+    .gallery .project-tab:focus-visible {outline:2px solid white;outline-offset:-4px}
+    .gallery .project-tab span {color:var(--poster);font-family:ui-monospace,Consolas,monospace}
+    .gallery .project-tab strong {color:#f5faff;margin:0;font-size:clamp(13px,1.55vw,21px)}
+    #tab-da1 {--poster:#8dd9f7;--poster-top:#214b66}
+    #tab-da2 {--poster:#9eead0;--poster-top:#225750}
+    #tab-da3 {--poster:#c3b6ff;--poster-top:#403467}
+    #tab-da4 {--poster:#f3bdad;--poster-top:#5d3f52}
+    .poster-art {width:100%;height:100%;min-height:0;color:var(--poster)}
+    .gallery-caption {border-top:1px solid #a0b9d94d;padding-top:13px;min-height:52px}
+    .gallery-title {margin:0;font:600 clamp(17px,3vw,38px)/1.1 ui-monospace,Consolas,monospace;letter-spacing:-.045em}
+    .gallery-progress {position:relative;width:clamp(38px,12%,130px);height:1px;background:#b6cbe97a;margin:0 5px;flex:none}
+    .gallery-progress::after {content:"";position:absolute;left:var(--progress,33%);width:2px;height:11px;top:-5px;background:#c7f6e2;transition:left .45s cubic-bezier(.16,1,.3,1)}
+
+    .message-section {padding-block:clamp(48px,8vw,100px)}
+    .message-layout {display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,5vw,75px);align-items:start}
+    .message-section h2 {margin:8px 0 12px}
+    .message-email {color:var(--accent);display:inline-flex;font-weight:700;padding:12px 0;margin-top:10px;overflow-wrap:anywhere}
+    .message-form {background:var(--surface);border:1px solid var(--line);border-radius:23px;padding:clamp(16px,3vw,30px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .message-form label {font-weight:700;font-size:14px;display:grid;gap:6px}
+    .message-form :is(input,textarea) {background:var(--page);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px 12px;width:100%;font:inherit;font-weight:400;min-height:44px}
+    .message-form textarea {resize:vertical;min-height:120px}
+    .message-form .message-wide {grid-column:1/-1}
+    .message-actions {display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px}
+    .message-form p {font-size:13px}
+    #message-draft[hidden] {display:none}
+    #message-draft {background:transparent;color:var(--ink);border:1px solid var(--line)}
+    #message-draft:hover {background:var(--surface-hover)}
+    @media(max-width:720px) {
+      .about-grid {grid-template-columns:minmax(0,1fr)}
+      .about .study-path {grid-template-columns:1fr}
+      .about .study-path li {padding-block:6px}
+      .project-details {scroll-margin-block-start:112px}
+      .gallery .project-tab {width:clamp(105px,32%,180px)}
+      .gallery-bar span:last-child {text-align:right}
+      .message-layout {grid-template-columns:1fr}
+    }
+    @media(max-width:410px) {.contacts,.message-form {grid-template-columns:1fr}.gallery .project-tab {padding:9px}}
+    @media(prefers-reduced-motion:reduce) {
+      .profile-name,.card-scene::before,.skills.is-gliding .skill-list {animation:none}
+      .gallery-light i {animation:none}
+      .gallery-light i:nth-child(2) {transform:rotate(120deg)}
+      .gallery-light i:nth-child(3) {transform:rotate(240deg)}
+      .gallery .project-tab,.gallery-progress::after,.contacts .contact,.contact-arrow {transition:none}
+    }
   </style>
 </head>
 <body>
@@ -390,6 +570,7 @@
         <a href="#trang-chu" aria-current="location">Trang chủ</a>
         <a href="#gioi-thieu">Giới thiệu</a>
         <a href="#du-an">Dự án</a>
+        <a href="#lien-he">Liên hệ</a>
       </nav>
       <div class="account">
         <button class="theme-button" id="theme-toggle" type="button" aria-label="Chế độ tối" aria-pressed="false" title="Đổi chế độ sáng / tối">
@@ -428,8 +609,8 @@
       </div>
       </div>
     </section>
-    <section class="about wrap" id="gioi-thieu" aria-labelledby="about-title">
-      <div class="about-grid">
+    <section class="about" id="gioi-thieu" aria-labelledby="about-title">
+      <div class="about-grid wrap">
         <div class="card-scene">
           <div class="card-drop">
             <div class="card-assembly">
@@ -449,7 +630,7 @@
             <div class="card-face card-back" id="card-back" aria-hidden="true" inert>
               <p class="card-heading">Lê Thanh Thảo</p>
               <button class="qr-button" id="show-qr" type="button" aria-haspopup="dialog" aria-label="Phóng to mã QR">
-                <img id="card-qr" src="/images/profile-qr.png" width="2560" height="2560" alt="Mã QR của Lê Thanh Thảo">
+                <img id="card-qr" src="/images/profile-qr.png" loading="lazy" width="2560" height="2560" alt="Mã QR của Lê Thanh Thảo">
               </button>
               <p class="qr-caption">Bấm vào mã để phóng to.</p>
             </div>
@@ -464,91 +645,259 @@
         </div>
         <div class="about-text">
           <p class="eyebrow">Giới thiệu</p>
-          <h2 class="section-title" id="about-title">Mình là Thanh Thảo.</h2>
+          <h2 class="section-title" id="about-title">Mình là <span class="profile-name">Thanh Thảo.</span></h2>
           <p>Mình học ngành Khoa học dữ liệu tại Trường Đại học Sư phạm – Đại học Đà Nẵng. Qua các đồ án, mình tìm hiểu cách đi từ dữ liệu ban đầu đến một ứng dụng mà người khác có thể tự dùng và xem kết quả.</p>
+          <p>Mình thích so sánh các cách tiếp cận trên cùng một bộ dữ liệu, rồi dùng biểu đồ và giao diện tương tác để người xem có thể tự khám phá kết quả.</p>
           <ol class="study-path" aria-label="Những hướng mình đang tìm hiểu">
             <li><span aria-hidden="true">01</span><div><strong>Phân tích dữ liệu</strong><p>Khám phá dữ liệu và trực quan hóa những thay đổi theo thời gian.</p></div></li>
             <li><span aria-hidden="true">02</span><div><strong>Xây dựng mô hình</strong><p>Thử nghiệm và đánh giá các mô hình phù hợp với từng bài toán.</p></div></li>
             <li><span aria-hidden="true">03</span><div><strong>Đưa lên web</strong><p>Thiết kế giao diện giúp người dùng thao tác và đọc kết quả mô hình.</p></div></li>
           </ol>
           <div class="contacts" aria-label="Liên hệ">
-            <a class="contact" href="mailto:lethao8130@gmail.com">Gmail <span class="sr-only">lethao8130@gmail.com</span><span aria-hidden="true">↗</span></a>
-            <a class="contact" href="https://github.com/Le-Thanh-Thao-2106" target="_blank" rel="noopener">GitHub <span class="sr-only">Le-Thanh-Thao-2106</span><span aria-hidden="true">↗</span></a>
+            <a class="contact" href="mailto:lethao8130@gmail.com">
+              <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span>
+              <span class="contact-copy">Gmail <small>lethao8130@gmail.com</small></span><span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="contact" href="https://github.com/Le-Thanh-Thao-2106" target="_blank" rel="noopener">
+              <span class="contact-icon" aria-hidden="true" style="fill:currentColor"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>
+              <span class="contact-copy">GitHub <small>Le-Thanh-Thao-2106</small></span><span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
           </div>
+          <section class="skills" aria-labelledby="skills-title">
+            <header class="skills-heading">
+              <h3 id="skills-title">Kỹ năng &amp; công cụ</h3>
+              <button class="skills-toggle" type="button" hidden>Dừng chuyển động</button>
+            </header>
+            <div class="skills-window">
+            <ul class="skill-list">
+          <li><span class="skill-icon" style="--tool:#306896"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"/></svg></span><strong>Python</strong><small>Xử lý dữ liệu</small></li>
+          <li><span class="skill-icon" style="--tool:#a85c00"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M15.601 5.53c-1.91.035-3.981.91-5.63 2.56-2.93 2.93-2.083 8.53-1.088 9.525.805.804 6.595 1.843 9.526-1.088a9.74 9.74 0 0 0 .584-.643c.043-.292.205-.66.489-1.106a1.848 1.848 0 0 1-.537.176c-.144.265-.37.55-.676.855-.354.335-.607.554-.76.656a.795.795 0 0 1-.437.152c-.35 0-.514-.308-.494-.924-.22.316-.425.549-.612.7a.914.914 0 0 1-.578.224c-.194 0-.36-.09-.496-.273a1.03 1.03 0 0 1-.193-.507 4.016 4.016 0 0 1-.726.583c-.224.132-.47.197-.74.197-.3 0-.543-.096-.727-.288a.978.978 0 0 1-.257-.524v.004c-.3.276-.564.48-.79.611a1.295 1.295 0 0 1-.649.197.693.693 0 0 1-.571-.275c-.145-.183-.218-.43-.218-.739 0-.464.101-1.02.302-1.67.201-.65.445-1.25.733-1.797l.842-.312a.21.21 0 0 1 .06-.013c.063 0 .116.047.157.14.04.095.061.221.061.38 0 .451-.104.888-.312 1.31-.207.422-.532.873-.974 1.352-.018.23-.027.388-.027.474 0 .193.036.345.106.458.071.113.165.169.282.169a.71.71 0 0 0 .382-.13c.132-.084.333-.26.602-.523.028-.418.187-.798.482-1.142.324-.38.685-.569 1.08-.569.206 0 .37.054.494.16a.524.524 0 0 1 .186.417c0 .458-.486.829-1.459 1.114.088.43.32.646.693.646a.807.807 0 0 0 .417-.117c.129-.076.321-.243.575-.497.032-.252.118-.495.259-.728.182-.3.416-.544.701-.73.285-.185.537-.278.756-.278.276 0 .47.127.58.381l.677-.374h.186l-.292.971c-.15.488-.226.823-.226 1.004 0 .19.067.285.202.285.086 0 .181-.045.285-.137.104-.092.25-.232.437-.42v.001c.143-.155.274-.32.392-.494-.19-.084-.285-.21-.285-.375 0-.17.058-.352.174-.545.116-.194.275-.29.479-.29.172 0 .258.088.258.265 0 .139-.05.338-.149.596.367-.04.687-.32.961-.842l.228-.01c1.059-2.438.828-5.075-.83-6.732-1.019-1.02-2.408-1.5-3.895-1.471zm4.725 8.203a8.938 8.938 0 0 1-1.333 2.151 1.09 1.09 0 0 0-.012.147c0 .168.047.309.14.423.092.113.206.17.34.17.296 0 .714-.264 1.254-.787-.001.04-.003.08-.003.121 0 .146.012.368.036.666l.733-.172c0-.2.003-.357.01-.474.01-.157.033-.33.066-.517.02-.11.07-.216.152-.315l.186-.216a5.276 5.276 0 0 1 .378-.397c.062-.055.116-.099.162-.13a.26.26 0 0 1 .123-.046c.055 0 .083.035.083.106 0 .07-.052.236-.156.497-.194.486-.292.848-.292 1.084 0 .175.046.314.136.418a.45.45 0 0 0 .358.155c.365 0 .803-.269 1.313-.808v-.381c-.361.426-.623.64-.784.64-.109 0-.163-.067-.163-.2 0-.1.065-.316.195-.65.19-.486.285-.836.285-1.048a.464.464 0 0 0-.112-.319.36.36 0 0 0-.282-.127c-.165 0-.354.077-.567.233-.213.156-.5.436-.863.84.053-.262.165-.622.335-1.08l-.809.156a6.54 6.54 0 0 0-.399 1.074c-.04.156-.07.316-.092.48a7.447 7.447 0 0 1-.49.45.38.38 0 0 1-.229.08.208.208 0 0 1-.174-.082.352.352 0 0 1-.064-.222c0-.1.019-.214.056-.343.038-.13.12-.373.249-.731l.308-.849zm-17.21-2.927c-.863-.016-1.67.263-2.261.854-1.352 1.352-1.07 3.827.631 5.527 1.7 1.701 4.95 1.21 5.527.632.467-.466 1.07-3.827-.631-5.527-.957-.957-2.158-1.465-3.267-1.486zm12.285.358h.166v.21H15.4zm.427 0h.166v.865l.46-.455h.195l-.364.362.428.684h-.198l-.357-.575-.164.166v.41h-.166zm1.016 0h.166v.21h-.166zm.481.122h.166v.288h.172v.135h-.172v.717c0 .037.006.062.02.075.012.013.037.02.074.02a.23.23 0 0 0 .078-.01v.141a.802.802 0 0 1-.136.014.23.23 0 0 1-.15-.043.15.15 0 0 1-.052-.123v-.79h-.141v-.136h.141zm-3.562.258c.081 0 .15.012.207.038.057.024.1.061.13.11s.045.106.045.173h-.176c-.006-.111-.075-.167-.208-.167a.285.285 0 0 0-.164.041.134.134 0 0 0-.06.117c0 .035.015.065.045.088.03.024.08.044.15.06l.16.039a.47.47 0 0 1 .224.105c.047.046.07.108.07.186a.3.3 0 0 1-.052.175.327.327 0 0 1-.152.116.585.585 0 0 1-.226.041c-.136 0-.24-.03-.309-.088-.069-.059-.105-.149-.109-.269h.176c.004.037.01.065.017.084a.166.166 0 0 0 .034.054c.044.043.112.065.204.065a.31.31 0 0 0 .177-.045.139.139 0 0 0 .067-.119.116.116 0 0 0-.038-.09.287.287 0 0 0-.124-.055l-.156-.038a1.248 1.248 0 0 1-.159-.05.359.359 0 0 1-.098-.061.22.22 0 0 1-.058-.083.32.32 0 0 1-.016-.108c0-.096.036-.174.109-.232a.45.45 0 0 1 .29-.087zm1.035 0a.46.46 0 0 1 .202.043.351.351 0 0 1 .187.212.577.577 0 0 1 .023.126h-.168a.256.256 0 0 0-.078-.168.242.242 0 0 0-.17-.06.248.248 0 0 0-.155.05.306.306 0 0 0-.1.144.662.662 0 0 0-.034.224.58.58 0 0 0 .035.214.299.299 0 0 0 .101.135.261.261 0 0 0 .157.048c.142 0 .227-.084.256-.252h.167a.519.519 0 0 1-.065.22.35.35 0 0 1-.146.138.464.464 0 0 1-.216.048.448.448 0 0 1-.246-.066.441.441 0 0 1-.161-.192.703.703 0 0 1-.057-.293c0-.085.01-.163.032-.233a.522.522 0 0 1 .095-.182.403.403 0 0 1 .15-.117.453.453 0 0 1 .191-.04zm.603.03h.166v1.046H15.4zm1.443 0h.166v1.046h-.166zm-5.05.618c-.08 0-.2.204-.356.611-.155.407-.308.977-.459 1.71.281-.312.509-.662.683-1.05.175-.387.262-.72.262-.999a.455.455 0 0 0-.036-.197c-.025-.05-.056-.075-.093-.075zm4.662 1.797c-.221 0-.431.188-.629.563-.197.376-.296.722-.296 1.038 0 .12.029.216.088.29a.273.273 0 0 0 .223.111c.221 0 .43-.188.625-.565.196-.377.294-.725.294-1.043a.457.457 0 0 0-.083-.29.269.269 0 0 0-.222-.104zm-2.848.007c-.146 0-.285.11-.417.333-.133.222-.2.51-.2.866.566-.159.849-.452.849-.881 0-.212-.077-.318-.232-.318Z"/></svg></span><strong>scikit-learn</strong><small>Huấn luyện mô hình</small></li>
+          <li><span class="skill-icon" style="--tool:#007c71"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .0387C5.3729.0384.0003 5.3931 0 11.9988c-.001 6.6066 5.372 11.9628 12 11.9625 6.628.0003 12.001-5.3559 12-11.9625-.0003-6.6057-5.3729-11.9604-12-11.96m-.829 5.4153h7.55l-7.5805 5.3284h5.1828L5.279 18.5436q2.9466-6.5444 5.892-13.0896"/></svg></span><strong>FastAPI</strong><small>Xây dựng API</small></li>
+          <li><span class="skill-icon" style="--tool:#8a6400"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/></svg></span><strong>JavaScript</strong><small>Tương tác trên web</small></li>
+          <li><span class="skill-icon" style="--tool:#36658c"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"/></svg></span><strong>PostgreSQL</strong><small>Lưu trữ dữ liệu</small></li>
+          <li><span class="skill-icon" style="--tool:#ab3e5d"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0L1.605 6v12L12 24l10.395-6V6zm0 1.41l9.172 5.295v10.59L12 22.59l-9.172-5.295V6.705zM5.902 8.334c-1.306 0-1.983.956-2.574 2.41v6.262L12 22.014l8.672-5.008v-5.971c-.447-.264-.894-.412-1.336-.412-4.275 0-3.97 4.885-6.717 5.8-2.748.917-3.511-8.089-6.717-8.089zm12.364.457c-2.9 0-2.137 4.732-5.342 4.732-1.63 0-2.52-1.317-3.477-1.981.148.326.3.655.442.98.467 1.068.922 2.09 1.379 2.734.228.322.455.541.644.644a.595.595 0 0 0 .549.05c.558-.187.968-.571 1.36-1.112.39-.541.74-1.228 1.154-1.916.413-.688.894-1.385 1.59-1.918.695-.534 1.607-.881 2.77-.881.465 0 .908.136 1.337.352v-.121c-.633-.849-1.348-1.563-2.406-1.563zm-6.68.152c-.868 0-1.491.82-2.076 2.06.094.055.192.106.277.167 1.06.761 1.798 1.853 3.137 1.853.678 0 1.067-.218 1.418-.585-.722-1.546-1.432-3.492-2.756-3.495Z"/></svg></span><strong>Chart.js</strong><small>Trực quan hóa</small></li>
+          <li><span class="skill-icon" style="--tool:#242a35"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span><strong>GitHub</strong><small>Quản lý mã nguồn</small></li>
+            </ul>
+            </div>
+          </section>
         </div>
       </div>
     </section>
+
     <section class="projects" id="du-an" aria-labelledby="projects-title">
       <div class="wrap">
         <header class="project-heading">
-          <div>
-            <p class="eyebrow">Danh mục đồ án</p>
-            <h2 class="section-title" id="projects-title">Dự án</h2>
-          </div>
-          <p>Chọn thẻ để xem chi tiết. Khi mở ứng dụng, bạn sẽ dùng tài khoản Identity Center.</p>
+          <div><p class="eyebrow">Danh mục đồ án</p><h2 class="section-title" id="projects-title">Dự án</h2></div>
+          <p>Chọn một đồ án để xem ứng dụng, cách triển khai và những tính năng chính.</p>
         </header>
-        <div class="project-tabs" role="tablist" aria-label="Chọn dự án">
-          <button type="button" class="project-tab" id="tab-da1" role="tab" aria-controls="detail-da1" aria-selected="false" tabindex="-1" style="--project-color:#e8def2"><span class="eyebrow">DA1</span><strong>Đồ án 1</strong><span class="tab-arrow" aria-hidden="true">↘</span></button>
-          <button type="button" class="project-tab" id="tab-da2" role="tab" aria-controls="detail-da2" aria-selected="true" style="--project-color:#dae9d0"><span class="eyebrow">DA2</span><strong>BreastCare SVM</strong><span class="tab-arrow" aria-hidden="true">↘</span></button>
-          <button type="button" class="project-tab" id="tab-da3" role="tab" aria-controls="detail-da3" aria-selected="false" tabindex="-1" style="--project-color:#f3e6bc"><span class="eyebrow">DA3</span><strong>Dự báo PM2.5</strong><span class="tab-arrow" aria-hidden="true">↘</span></button>
-          <button type="button" class="project-tab" id="tab-da4" role="tab" aria-controls="detail-da4" aria-selected="false" tabindex="-1" style="--project-color:#f0ddd9"><span class="eyebrow">DA4</span><strong>Đồ án 4</strong><span class="tab-arrow" aria-hidden="true">↘</span></button>
+        <div class="gallery">
+          <div class="gallery-light" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="gallery-bar"><span>04 đồ án</span><span>Cuộn, kéo hoặc dùng phím ← →</span></div>
+          <div class="project-tabs" role="tablist" aria-label="Chọn dự án">
+            <button class="project-tab" type="button" id="tab-da1" role="tab" aria-controls="detail-da1" aria-selected="false" tabindex="-1">
+              <span>DA1</span>
+              <svg class="poster-art" viewBox="0 0 160 108" fill="none" stroke="currentColor" aria-hidden="true"><rect x="27" y="19" width="106" height="70" rx="9"/><path d="M27 37h106M46 55h44m-44 14h66m-66 9h51"/></svg>
+              <strong>Đồ án 1</strong>
+            </button>
+            <button class="project-tab" type="button" id="tab-da2" role="tab" aria-controls="detail-da2" aria-selected="true">
+              <span>DA2</span>
+              <svg class="poster-art" viewBox="0 0 160 108" fill="none" stroke="currentColor" aria-hidden="true"><path d="M21 90V21m0 69h118M39 81l84-65" opacity=".6"/><g fill="currentColor"><circle cx="49" cy="40" r="5"/><circle cx="67" cy="31" r="5"/><circle cx="45" cy="63" r="5"/><circle cx="72" cy="51" r="5"/></g><g fill="#c3b6ff" stroke="none"><circle cx="98" cy="69" r="5"/><circle cx="118" cy="59" r="5"/><circle cx="109" cy="82" r="5"/><circle cx="132" cy="44" r="5"/></g></svg>
+              <strong>BreastCare SVM</strong>
+            </button>
+            <button class="project-tab" type="button" id="tab-da3" role="tab" aria-controls="detail-da3" aria-selected="false" tabindex="-1">
+              <span>DA3</span>
+              <svg class="poster-art" viewBox="0 0 160 108" fill="none" stroke="currentColor" aria-hidden="true"><path d="M18 29h123M18 49h123M18 69h123M18 89h123" opacity=".24"/><path d="m20 80 16-12 17 3 18-22 16 12 17-31 16 7 19-18" stroke-width="2"/><path d="m104 30 16 7 19-18" stroke="white" stroke-dasharray="3 4"/></svg>
+              <strong>Dự báo PM2.5</strong>
+            </button>
+            <button class="project-tab" type="button" id="tab-da4" role="tab" aria-controls="detail-da4" aria-selected="false" tabindex="-1">
+              <span>DA4</span>
+              <svg class="poster-art" viewBox="0 0 160 108" fill="none" stroke="currentColor" aria-hidden="true"><rect x="31" y="19" width="98" height="70" rx="9"/><path d="M80 19v70M31 54h98" opacity=".5"/><path d="M48 36h16m-8-8v16m39 26h16m-8-8v16"/><circle cx="104" cy="36" r="7"/><circle cx="56" cy="71" r="7"/></svg>
+              <strong>Đồ án 4</strong>
+            </button>
+          </div>
+          <div class="gallery-caption" aria-hidden="true"><p class="gallery-title">BreastCare SVM</p><span class="gallery-progress"></span></div>
         </div>
         <div class="project-details">
-          <article class="project-panel" id="detail-da1" role="tabpanel" aria-labelledby="tab-da1" tabindex="0" hidden>
-            <div class="project-art" style="--project-color:#e8def2" aria-hidden="true"><span class="art-word">DA1</span></div>
-            <div class="project-copy">
-              <p class="eyebrow">DA1 · Đang cập nhật</p>
-              <h3>Đồ án 1</h3>
-              <p>Phần giới thiệu, chức năng chính và đường dẫn ứng dụng sẽ được bổ sung khi có thông tin chính thức.</p>
-              <p class="unavailable">Chưa có liên kết ứng dụng.</p>
+          <div class="project-controls" aria-label="Điều hướng dự án">
+            <button id="case-prev" type="button" aria-label="Dự án trước">←</button>
+            <span class="project-count" id="case-count" aria-live="polite" aria-atomic="true">02 / 04</span>
+            <button id="case-next" type="button" aria-label="Dự án sau">→</button>
+          </div>
+          <canvas class="project-pixels" aria-hidden="true" hidden></canvas>
+          <article class="project-panel" data-case="da1" id="detail-da1" role="tabpanel" aria-labelledby="tab-da1" tabindex="0" hidden>
+            <div class="exhibit">
+              <div class="exhibit-copy">
+                <p class="eyebrow">DA1 · Đang cập nhật</p>
+                <h3>Đồ án 1</h3>
+                <p class="exhibit-summary">Thông tin chính thức của đồ án sẽ được bổ sung vào danh mục.</p>
+                <div class="exhibit-actions">
+                  <span class="case-pending">Chưa có liên kết ứng dụng.</span>
+                </div>
+              </div>
+              <div class="exhibit-art" aria-hidden="true"><div class="case-outline">DA1</div>
+              </div>
+            </div>
+            <div class="case-body">
+              <section class="case-card" id="mo-ta-da1" aria-labelledby="mo-ta-heading-da1">
+                <h4 id="mo-ta-heading-da1">Mô tả chi tiết</h4>
+                <p>Mục này dành cho phần trình bày bài toán, phương pháp và kết quả của Đồ án 1. Danh mục hiện chưa có tài liệu mô tả hoặc đường dẫn ứng dụng.</p>
+
+              </section>
+              <aside class="case-card" aria-labelledby="thong-tin-da1">
+                <h4 id="thong-tin-da1">Thông tin dự án</h4>
+                <dl class="case-facts">
+                  <div><dt>Mã đồ án</dt><dd>DA1</dd></div>
+                  <div><dt>Trạng thái</dt><dd>Chờ bổ sung nội dung và liên kết</dd></div>
+                </dl>
+              </aside>
             </div>
           </article>
-          <article class="project-panel" id="detail-da2" role="tabpanel" aria-labelledby="tab-da2" tabindex="0">
-            <div class="project-art" style="--project-color:#dae9d0" aria-hidden="true">
-              <span class="art-word">DA2</span>
-              <svg viewBox="0 0 220 145" fill="none">
-                <rect x="1" y="1" width="218" height="143" rx="16" fill="#f6f9ed" stroke="currentColor"/>
-                <path d="M31 113L186 33M43 126L198 46M19 100L174 20" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 5"/>
-                <g fill="#476c52"><circle cx="51" cy="53" r="5"/><circle cx="70" cy="38" r="5"/><circle cx="74" cy="61" r="5"/><circle cx="96" cy="41" r="5"/></g>
-                <g fill="#a27b4d"><circle cx="127" cy="104" r="5"/><circle cx="149" cy="87" r="5"/><circle cx="151" cy="109" r="5"/><circle cx="175" cy="96" r="5"/></g>
-              </svg>
+          <article class="project-panel" data-case="da2" id="detail-da2" role="tabpanel" aria-labelledby="tab-da2" tabindex="0">
+            <div class="exhibit">
+              <div class="exhibit-copy">
+                <p class="eyebrow">DA2 · Phân loại dữ liệu</p>
+                <h3>BreastCare SVM</h3>
+                <p class="exhibit-summary">Ứng dụng học tập sử dụng SVM để phân loại mẫu trong bộ dữ liệu WDBC, từ phân tích từng mẫu đến đối chiếu nhiều biến thể mô hình.</p>
+                <div class="exhibit-actions">
+                  <a id="openBreastCare" class="button case-open launch" data-project="da2" href="https://breast-cancer-da2.onrender.com/launch.html">Xem ứng dụng <span aria-hidden="true">↗</span></a>
+                  <a class="button case-jump" href="#mo-ta-da2">Đọc mô tả <span aria-hidden="true">↓</span></a>
+                </div>
+              </div>
+              <div class="exhibit-art" aria-hidden="true">
+                <div class="case-visual"><header><span>BreastCare SVM</span><span class="display-dots"></span></header>
+                  <svg viewBox="0 0 348 176" fill="none"><path d="M24 26v130h310M25 58h308M25 89h308M25 119h308" fill="none" stroke="#bed5ed" stroke-opacity=".15"/>
+<path d="M77 146 269 32m-170 123L292 41M55 136 247 23" fill="none" stroke="#a8edd6" stroke-opacity=".7" stroke-dasharray="5 6"/>
+<g fill="#b2f0d3"><circle cx="90" cy="72" r="5"/><circle cx="118" cy="54" r="6"/><circle cx="140" cy="75" r="5"/><circle cx="158" cy="43" r="5"/><circle cx="183" cy="61" r="5"/><circle cx="103" cy="101" r="5"/></g>
+<g fill="#b3a6fa"><circle cx="192" cy="133" r="5"/><circle cx="225" cy="119" r="6"/><circle cx="254" cy="138" r="5"/><circle cx="272" cy="104" r="5"/><circle cx="292" cy="123" r="5"/><circle cx="308" cy="86" r="5"/></g></svg>
+                  <p>Minh họa phân lớp SVM</p>
+                </div>
+              </div>
             </div>
-            <div class="project-copy">
-              <p class="eyebrow">DA2 · Phân loại dữ liệu</p>
-              <h3>BreastCare SVM</h3>
-              <p>Ứng dụng thử nghiệm mô hình Support Vector Machine trên dữ liệu WDBC để phân loại mẫu khối u vú.</p>
-              <ul><li>Phân tích một mẫu hoặc tải tệp nhiều mẫu.</li><li>So sánh kết quả giữa bốn kernel SVM.</li></ul>
-              <a id="openBreastCare" class="button launch" data-project="da2" href="https://breast-cancer-da2.onrender.com/launch.html">Mở BreastCare</a>
+            <div class="case-body">
+              <section class="case-card" id="mo-ta-da2" aria-labelledby="mo-ta-heading-da2">
+                <h4 id="mo-ta-heading-da2">Mô tả chi tiết</h4>
+                <p>BreastCare SVM minh họa cách biến một bộ dữ liệu phân loại thành ứng dụng web có thể dùng để thử nghiệm. Dữ liệu Wisconsin Diagnostic Breast Cancer (WDBC) gồm các đặc trưng định lượng của mẫu và nhãn lành tính hoặc ác tính.</p>
+                <p>Ở chế độ một mẫu, người dùng điền các đặc trưng theo nhóm Mean, Error và Worst hoặc chọn một mẫu nghiên cứu có sẵn. Ở chế độ phân tích tệp, kết quả được trình bày theo từng dòng. Với tệp có nhãn, ứng dụng đối chiếu dự đoán với nhãn gốc và tổng hợp số mẫu khớp.</p>
+                <p>Khu vực so sánh mô hình trình bày bốn kernel SVM để người học quan sát sự khác nhau giữa các cấu hình. Khi đăng nhập bằng Identity Center, người dùng có thể xem lịch sử phân tích theo tài khoản. Kết quả phục vụ học tập và nghiên cứu, không dùng để chẩn đoán.</p>
+                <div class="case-features"><h5>Tính năng nổi bật</h5><ul>
+                  <li>Phân tích một mẫu với 30 đặc trưng của WDBC.</li>
+                  <li>Nhập tệp CSV, TXT, XLSX hoặc XLS, tối đa 600 mẫu mỗi lần.</li>
+                  <li>Đối chiếu dự đoán với nhãn gốc và xuất kết quả dạng CSV.</li>
+                  <li>So sánh Linear, RBF, Polynomial và Sigmoid.</li>
+                  <li>Xem lịch sử và thống kê theo tài khoản.</li>
+                </ul></div>
+              </section>
+              <aside class="case-card" aria-labelledby="thong-tin-da2">
+                <h4 id="thong-tin-da2">Thông tin dự án</h4>
+                <dl class="case-facts">
+                  <div><dt>Mã đồ án</dt><dd>DA2</dd></div>
+                  <div><dt>Lĩnh vực</dt><dd>Học máy có giám sát · Phân loại</dd></div>
+                  <div><dt>Dữ liệu</dt><dd>Wisconsin Diagnostic Breast Cancer (WDBC)</dd></div>
+                  <div><dt>Phương pháp</dt><dd>Support Vector Machine (SVM)</dd></div>
+                  <div><dt>Công nghệ</dt><dd>Python · scikit-learn · FastAPI · PostgreSQL · JavaScript</dd></div>
+                  <div><dt>Truy cập</dt><dd>Web · Identity Center</dd></div>
+                </dl>
+              </aside>
             </div>
           </article>
-          <article class="project-panel" id="detail-da3" role="tabpanel" aria-labelledby="tab-da3" tabindex="0" hidden>
-            <div class="project-art" style="--project-color:#f3e6bc" aria-hidden="true">
-              <span class="art-word">DA3</span>
-              <svg viewBox="0 0 220 145" fill="none">
-                <rect x="1" y="1" width="218" height="143" rx="16" fill="#fffbec" stroke="currentColor"/>
-                <path d="M30 29v86h165M31 50h162M31 71h162M31 92h162" stroke="#a8a48b" stroke-width="1" stroke-dasharray="3 4"/>
-                <path d="M31 96l26-15 24 7 25-30 29 11 27-29 31 11" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
-                <path d="M31 102l26-11 24 8 25-20 29 4 27-27 31 13" stroke="#a77a3a" stroke-width="2" stroke-dasharray="4 5"/>
-              </svg>
+          <article class="project-panel" data-case="da3" id="detail-da3" role="tabpanel" aria-labelledby="tab-da3" tabindex="0" hidden>
+            <div class="exhibit">
+              <div class="exhibit-copy">
+                <p class="eyebrow">DA3 · Dự báo chuỗi thời gian</p>
+                <h3>Dự báo PM2.5</h3>
+                <p class="exhibit-summary">Dashboard theo dõi chất lượng không khí ở 12 trạm Bắc Kinh và dự báo nồng độ PM2.5 trước một giờ.</p>
+                <div class="exhibit-actions">
+                  <a id="openDa3" class="button case-open launch" data-project="da3" href="https://da3-beijing-forecast.onrender.com/" referrerpolicy="origin">Xem ứng dụng <span aria-hidden="true">↗</span></a>
+                  <a class="button case-jump" href="#mo-ta-da3">Đọc mô tả <span aria-hidden="true">↓</span></a>
+                </div>
+              </div>
+              <div class="exhibit-art" aria-hidden="true">
+                <div class="case-visual"><header><span>Dự báo PM2.5</span><span class="display-dots"></span></header>
+                  <svg viewBox="0 0 348 176" fill="none"><path d="M25 26v130h308M25 53h308M25 81h308M25 106h308M25 130h308" fill="none" stroke="#bed5ed" stroke-opacity=".17"/>
+<path d="M26 126l24-12 27 5 22-20 28 11 30-31 26 7 29-36 25 12 26-24 27 12 35-22v128H26Z" fill="#609de8" fill-opacity=".17"/>
+<path d="M26 126l24-12 27 5 22-20 28 11 30-31 26 7 29-36 25 12 26-24 27 12 35-22" fill="none" stroke="#a5d1ff" stroke-width="3" stroke-linejoin="round"/>
+<path d="M26 135l25-11 27 4 23-11 26 6 29-27 28 5 27-27 26 7 27-16 28 14 33-28" fill="none" stroke="#9ae8cf" stroke-width="2" stroke-dasharray="5 5"/></svg>
+                  <p>Minh họa chuỗi quan trắc và dự báo</p>
+                </div>
+              </div>
             </div>
-            <div class="project-copy">
-              <p class="eyebrow">DA3 · Dự báo chuỗi thời gian</p>
-              <h3>Dự báo PM2.5</h3>
-              <p>Dashboard theo dõi chất lượng không khí tại 12 trạm ở Bắc Kinh và dự báo nồng độ PM2.5 trước một giờ từ dòng quan trắc mô phỏng.</p>
-              <ul><li>Xem số đo và dự báo theo từng trạm.</li><li>Đối chiếu dự báo với giá trị quan trắc khi có dữ liệu.</li></ul>
-              <a id="openDa3" class="button launch" data-project="da3" href="https://da3-beijing-forecast.onrender.com/" referrerpolicy="origin">Mở DA3</a>
+            <div class="case-body">
+              <section class="case-card" id="mo-ta-da3" aria-labelledby="mo-ta-heading-da3">
+                <h4 id="mo-ta-heading-da3">Mô tả chi tiết</h4>
+                <p>Đồ án xây dựng luồng dự báo theo thời gian, từ tiếp nhận số đo đến hiển thị kết quả. Hệ thống sử dụng dữ liệu Beijing Multi-Site Air-Quality để huấn luyện và nhận dòng quan trắc lịch sử được phát lại để mô phỏng hoạt động thời gian thực.</p>
+                <p>Khi nhận số đo, hệ thống cập nhật lịch sử của trạm, tạo đặc trưng từ các giờ gần nhất rồi dự báo PM2.5 cho giờ tiếp theo. Khi số đo thực ở giờ đích đến, dashboard ghép đúng dự báo với số đo để người xem có thể đối chiếu.</p>
+                <p>Người dùng có thể chọn một trong 12 trạm, xem số đo và dự báo trên biểu đồ, theo dõi bản đồ và mở trang nghiên cứu để so sánh các mô hình. Thời gian trên giao diện theo giờ Bắc Kinh của bộ dữ liệu.</p>
+                <div class="case-features"><h5>Tính năng nổi bật</h5><ul>
+                  <li>Theo dõi quan trắc, dự báo và giờ đích tại 12 trạm.</li>
+                  <li>Đối chiếu dự báo với số đo thực khi có dữ liệu và xem sai số.</li>
+                  <li>Khám phá trạm qua bản đồ và xem lại chuỗi quan trắc.</li>
+                  <li>So sánh Random Forest, Voting, Stacking với mốc dự báo đơn giản.</li>
+                </ul></div>
+              </section>
+              <aside class="case-card" aria-labelledby="thong-tin-da3">
+                <h4 id="thong-tin-da3">Thông tin dự án</h4>
+                <dl class="case-facts">
+                  <div><dt>Mã đồ án</dt><dd>DA3</dd></div>
+                  <div><dt>Lĩnh vực</dt><dd>Chất lượng không khí · Dự báo chuỗi thời gian</dd></div>
+                  <div><dt>Dữ liệu</dt><dd>UCI Beijing Multi-Site Air-Quality</dd></div>
+                  <div><dt>Phạm vi</dt><dd>12 trạm · Dự báo trước 1 giờ</dd></div>
+                  <div><dt>Công nghệ</dt><dd>Python · FastAPI · scikit-learn · SQLite/PostgreSQL · Chart.js</dd></div>
+                  <div><dt>Truy cập</dt><dd>Web · Identity Center</dd></div>
+                </dl>
+              </aside>
             </div>
           </article>
-          <article class="project-panel" id="detail-da4" role="tabpanel" aria-labelledby="tab-da4" tabindex="0" hidden>
-            <div class="project-art" style="--project-color:#f0ddd9" aria-hidden="true"><span class="art-word">DA4</span></div>
-            <div class="project-copy">
-              <p class="eyebrow">DA4 · Đang cập nhật</p>
-              <h3>Đồ án 4</h3>
-              <p>Phần giới thiệu, chức năng chính và đường dẫn ứng dụng sẽ được bổ sung khi có thông tin chính thức.</p>
-              <p class="unavailable">Chưa có liên kết ứng dụng.</p>
+          <article class="project-panel" data-case="da4" id="detail-da4" role="tabpanel" aria-labelledby="tab-da4" tabindex="0" hidden>
+            <div class="exhibit">
+              <div class="exhibit-copy">
+                <p class="eyebrow">DA4 · Đang cập nhật</p>
+                <h3>Đồ án 4</h3>
+                <p class="exhibit-summary">Thông tin chính thức của đồ án sẽ được bổ sung vào danh mục.</p>
+                <div class="exhibit-actions">
+                  <span class="case-pending">Chưa có liên kết ứng dụng.</span>
+                </div>
+              </div>
+              <div class="exhibit-art" aria-hidden="true"><div class="case-outline">DA4</div>
+              </div>
+            </div>
+            <div class="case-body">
+              <section class="case-card" id="mo-ta-da4" aria-labelledby="mo-ta-heading-da4">
+                <h4 id="mo-ta-heading-da4">Mô tả chi tiết</h4>
+                <p>Mục này dành cho phần trình bày bài toán, phương pháp và kết quả của Đồ án 4. Danh mục hiện chưa có tài liệu mô tả hoặc đường dẫn ứng dụng.</p>
+
+              </section>
+              <aside class="case-card" aria-labelledby="thong-tin-da4">
+                <h4 id="thong-tin-da4">Thông tin dự án</h4>
+                <dl class="case-facts">
+                  <div><dt>Mã đồ án</dt><dd>DA4</dd></div>
+                  <div><dt>Trạng thái</dt><dd>Chờ bổ sung nội dung và liên kết</dd></div>
+                </dl>
+              </aside>
             </div>
           </article>
         </div>
+      </div>
+    </section>
+    <section class="message-section wrap" id="lien-he" aria-labelledby="message-title">
+      <div class="message-layout">
+        <div>
+          <p class="eyebrow">Liên hệ</p>
+          <h2 id="message-title">Gửi mình một lời nhắn.</h2>
+          <p>Bạn muốn góp ý về đồ án, trao đổi về dữ liệu hoặc chỉ đơn giản là chào một tiếng? Mình rất vui được nghe từ bạn.</p>
+          <a class="message-email" href="mailto:lethao8130@gmail.com">lethao8130@gmail.com ↗</a>
+        </div>
+        <form class="message-form" id="message-form" aria-describedby="message-note">
+          <label>Họ tên<input name="name" autocomplete="name" required maxlength="100" pattern=".*\S.*" placeholder="Tên của bạn"></label>
+          <label>Email<input type="email" name="email" autocomplete="email" required maxlength="200" placeholder="ban@example.com"></label>
+          <label class="message-wide">Chủ đề<input name="subject" required maxlength="120" pattern=".*\S.*" placeholder="Bạn muốn trao đổi về điều gì?"></label>
+          <label class="message-wide">Tin nhắn<textarea name="message" required maxlength="1000" placeholder="Viết lời nhắn của bạn…"></textarea></label>
+          <p class="message-wide" id="message-note">Biểu mẫu chuẩn bị bản nháp để bạn gửi bằng ứng dụng email.</p>
+          <div class="message-actions message-wide">
+            <button class="button" type="submit">Chuẩn bị email</button>
+            <a class="button" id="message-draft" hidden>Mở ứng dụng email ↗</a>
+            <p id="message-feedback" role="status"></p>
+          </div>
+        </form>
       </div>
     </section>
   </main>
@@ -860,45 +1209,309 @@
     });
     setAutoFlip(autoFlip);
 
-    const tabs = [...document.querySelectorAll('.project-tab')];
-    const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
-    let selected = 1;
-    let panelAnimation;
-    function selectProject(index) {
-      if (index === selected) return;
-      const forward = index > selected;
-      panelAnimation?.cancel();
-      tabs[selected].setAttribute('aria-selected', 'false');
-      tabs[selected].tabIndex = -1;
-      panels[selected].hidden = true;
-      selected = index;
-      tabs[selected].setAttribute('aria-selected', 'true');
-      tabs[selected].tabIndex = 0;
-      panels[selected].hidden = false;
-      if (reduceMotion.matches) return;
-      const from = forward ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)';
-      panelAnimation = panels[selected].querySelector('.project-art').animate(
-        [{ clipPath: from }, { clipPath: 'inset(0 0 0 0)' }],
-        { duration: 480, easing: 'cubic-bezier(.65,0,.25,1)' }
+    const projectTabs = [...document.querySelectorAll('.project-tab')];
+    const projectPanels = projectTabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+    const projectCount = document.querySelector('#case-count');
+    const pixelCanvas = document.querySelector('.project-pixels');
+    const pixelContext = pixelCanvas.getContext('2d');
+    const projectDetails = document.querySelector('.project-details');
+    let selectedProject = 1;
+    let projectPixelFrame;
+    let artAnimation;
+    let swipeStart;
+
+    function runProjectTransition(panel, direction) {
+      cancelAnimationFrame(projectPixelFrame);
+      artAnimation?.cancel();
+      pixelCanvas.hidden = true;
+      if (!pixelContext || reduceMotion.matches) return;
+      const exhibit = panel.querySelector('.exhibit');
+      const { width, height } = exhibit.getBoundingClientRect();
+      if (width < 1 || height < 1) return;
+      const size = width < 600 ? 24 : 34;
+      const ratio = Math.min(devicePixelRatio || 1, 2);
+      const tone = getComputedStyle(panel).getPropertyValue('--case-dark').trim();
+      const accent = getComputedStyle(panel).getPropertyValue('--case-spot').trim();
+      pixelCanvas.width = Math.ceil(width * ratio);
+      pixelCanvas.height = Math.ceil(height * ratio);
+      pixelCanvas.style.height = height + 'px';
+      pixelContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+      pixelCanvas.hidden = false;
+
+      const start = performance.now();
+      const cols = Math.ceil(width / size);
+      const rows = Math.ceil(height / size);
+      function dissolve(now) {
+        const elapsed = now - start;
+        pixelContext.clearRect(0, 0, width, height);
+        if (elapsed > 470 || reduceMotion.matches) {
+          pixelCanvas.hidden = true;
+          return;
+        }
+        for (let col = 0; col < cols; col++) {
+          for (let row = 0; row < rows; row++) {
+            const offset = direction === 1 ? col : cols - 1 - col;
+            const delay = offset / cols * 215 + ((col * 13 + row * 17) % 11) * 14;
+            const opacity = Math.min(1, Math.max(0, (delay + 100 - elapsed) / 105));
+            if (opacity === 0) continue;
+            pixelContext.globalAlpha = opacity * .9;
+            pixelContext.fillStyle = (col * 5 + row * 3) % 9 === 0 ? accent : tone;
+            pixelContext.fillRect(col * size, row * size, size, size);
+          }
+        }
+        pixelContext.globalAlpha = 1;
+        projectPixelFrame = requestAnimationFrame(dissolve);
+      }
+      projectPixelFrame = requestAnimationFrame(dissolve);
+      artAnimation = exhibit.querySelector('.exhibit-art').animate(
+        [{ transform: 'translateX(' + direction * 32 + 'px)', opacity: .35 }, { transform: 'translateX(0)', opacity: 1 }],
+        { duration: 490, easing: 'cubic-bezier(.22,.72,.3,1)' }
       );
     }
-    const tablist = document.querySelector('.project-tabs');
-    tablist.addEventListener('click', event => {
-      const tab = event.target.closest('.project-tab');
-      if (tab) selectProject(tabs.indexOf(tab));
+
+
+    if (!reduceMotion.matches && Element.prototype.animate) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach((entry, index) => {
+          if (!entry.isIntersecting) return;
+          observer.unobserve(entry.target);
+          entry.target.animate([
+            { opacity: .25, transform: 'translateY(16px)' },
+            { opacity: 1, transform: 'translateY(0)' }
+          ], { duration: 540, delay: Math.min(index, 5) * 55, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+        });
+      }, { threshold: .16 });
+      document.querySelectorAll('.about-text > *').forEach(node => observer.observe(node));
+    }
+
+    const skills = document.querySelector('.skills');
+    const skillsWindow = skills.querySelector('.skills-window');
+    const skillList = skills.querySelector('.skill-list');
+    const skillsToggle = skills.querySelector('.skills-toggle');
+    function resizeSkills() {
+      skills.classList.toggle('is-gliding', !reduceMotion.matches);
+      const distance = Math.max(0, skillList.offsetWidth - skillsWindow.clientWidth);
+      // Keep a short amount of travel even when the complete row fits.
+      const travel = distance ? distance + 14 : -Math.min(36, skillsWindow.clientWidth - skillList.offsetWidth);
+      skills.style.setProperty('--skill-travel', -travel + 'px');
+      skillsToggle.hidden = reduceMotion.matches || !travel;
+    }
+    skillsToggle.addEventListener('click', () => {
+      const paused = skills.classList.toggle('is-paused');
+      skillsToggle.textContent = paused ? 'Chạy lại' : 'Dừng chuyển động';
     });
-    tablist.addEventListener('keydown', event => {
-      const move = { ArrowLeft: -1, ArrowRight: 1 };
-      let index;
-      if (event.key === 'Home') index = 0;
-      else if (event.key === 'End') index = tabs.length - 1;
-      else if (event.key in move) index = (selected + move[event.key] + tabs.length) % tabs.length;
-      else return;
+    if ('ResizeObserver' in window) new ResizeObserver(resizeSkills).observe(skillsWindow);
+    else window.addEventListener('resize', resizeSkills);
+    reduceMotion.addEventListener('change', resizeSkills);
+    resizeSkills();
+
+    const messageForm = document.querySelector('#message-form');
+    const messageDraft = document.querySelector('#message-draft');
+    const messageFeedback = document.querySelector('#message-feedback');
+    const messageField = messageForm.elements.message;
+    messageForm.addEventListener('input', () => {
+      messageField.setCustomValidity('');
+      messageDraft.hidden = true;
+      messageDraft.removeAttribute('href');
+      messageFeedback.textContent = '';
+    });
+    messageForm.addEventListener('submit', event => {
       event.preventDefault();
-      selectProject(index);
-      tabs[index].focus();
+      const fields = new FormData(messageForm);
+      const message = fields.get('message').trim();
+      if (!message) {
+        messageField.setCustomValidity('Bạn hãy nhập nội dung tin nhắn.');
+        messageField.reportValidity();
+        return;
+      }
+      const body = 'Họ tên: ' + fields.get('name').trim() + '\r\nEmail phản hồi: ' +
+        fields.get('email').trim() + '\r\n\r\n' + message.replace(/\r?\n/g, '\r\n');
+      messageDraft.href = 'mailto:lethao8130@gmail.com?subject=' + encodeURIComponent(fields.get('subject').trim()) +
+        '&body=' + encodeURIComponent(body);
+      messageDraft.hidden = false;
+      messageFeedback.textContent = 'Bản nháp đã sẵn sàng. Mở ứng dụng email để gửi.';
+      messageDraft.focus();
     });
 
+    const projectRail = document.querySelector('.project-tabs');
+    const galleryTitle = document.querySelector('.gallery-title');
+    const galleryProgress = document.querySelector('.gallery-progress');
+    const mobileRail = matchMedia('(max-width: 720px)');
+    const projectLabels = projectTabs.map(tab => tab.querySelector('strong').textContent);
+    let railPosition = selectedProject;
+    let railTarget = selectedProject;
+    let railFrame = 0;
+    let railTime = 0;
+    let scrambleTime = 0;
+    let drag = null;
+    let suppressClickUntil = 0;
+    let wheelAt = -Infinity;
+    const boundProject = value => Math.min(projectTabs.length - 1, Math.max(0, value));
+
+    function paintProjectRail() {
+      const width = projectRail.clientWidth;
+      const mobile = mobileRail.matches;
+      const pitch = width * (mobile ? .33 : .224);
+      for (const [index, tab] of projectTabs.entries()) {
+        const distance = index - railPosition;
+        const away = Math.min(Math.abs(distance), 2);
+        const x = (index - 1.5) * pitch - (railPosition - 1.5) * pitch * (mobile ? .85 : .22);
+        tab.style.setProperty('--rail-x', x + 'px');
+        tab.style.setProperty('--rail-y', (18 - away * 9) + 'px');
+        tab.style.setProperty('--rail-scale', 1.04 - away * .115);
+        tab.style.setProperty('--rail-angle', Math.max(-10, Math.min(10, distance * -4.5)) + 'deg');
+        tab.style.setProperty('--rail-z', 10 - Math.round(away * 4));
+      }
+    }
+
+    function animateProjectRail(time) {
+      const elapsed = railTime ? Math.min(42, time - railTime) : 16;
+      railTime = time;
+      railPosition += (railTarget - railPosition) * (1 - Math.pow(.86, elapsed / 16.7));
+      const moving = Math.abs(railTarget - railPosition) > .012;
+      if (!moving) {
+        railPosition = railTarget;
+        galleryTitle.textContent = projectLabels[selectedProject];
+      } else if (time - scrambleTime > 65) {
+        const code = () => Math.random().toString(36).slice(2, 5).toUpperCase();
+        galleryTitle.textContent = code() + ' ' + code();
+        scrambleTime = time;
+      }
+      paintProjectRail();
+      railFrame = moving ? requestAnimationFrame(animateProjectRail) : 0;
+      if (!moving) railTime = 0;
+    }
+
+    function setRailTarget(value) {
+      railTarget = boundProject(value);
+      if (reduceMotion.matches) {
+        if (railFrame) cancelAnimationFrame(railFrame);
+        railFrame = 0;
+        railTime = 0;
+        railPosition = railTarget;
+        galleryTitle.textContent = projectLabels[selectedProject];
+        paintProjectRail();
+      } else if (!railFrame) {
+        railFrame = requestAnimationFrame(animateProjectRail);
+      }
+    }
+
+    function syncGallerySelection(index) {
+      galleryProgress.style.setProperty('--progress', index * 100 / (projectTabs.length - 1) + '%');
+      setRailTarget(index);
+    }
+
+    paintProjectRail();
+    if ('ResizeObserver' in window) new ResizeObserver(paintProjectRail).observe(projectRail);
+    else window.addEventListener('resize', paintProjectRail);
+    reduceMotion.addEventListener('change', () => setRailTarget(selectedProject));
+    projectRail.addEventListener('wheel', event => {
+      if (event.ctrlKey || drag) return;
+      const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+      if (!delta) return;
+      const now = performance.now();
+      const next = selectedProject + Math.sign(delta);
+      if (next !== boundProject(next)) return;
+      event.preventDefault();
+      if (now - wheelAt < 355) return;
+      wheelAt = now;
+      selectProject(next);
+    }, { passive: false });
+
+    projectRail.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || !event.isPrimary) return;
+      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, start: railTarget, engaged: false };
+    });
+    projectRail.addEventListener('pointermove', event => {
+      if (drag?.id !== event.pointerId) return;
+      const dx = event.clientX - drag.x;
+      const dy = event.clientY - drag.y;
+      if (!drag.engaged) {
+        if (Math.abs(dx) < 8 || Math.abs(dx) <= Math.abs(dy)) return;
+        drag.engaged = true;
+        projectRail.setPointerCapture(event.pointerId);
+      }
+      setRailTarget(drag.start - dx / Math.max(77, projectRail.clientWidth * .21));
+    });
+    function finishRailDrag(event) {
+      if (drag?.id !== event.pointerId) return;
+      const engaged = drag.engaged;
+      drag = null;
+      if (!engaged) return;
+      suppressClickUntil = performance.now() + 250;
+      const index = event.type === 'pointerup' ? Math.round(railTarget) : selectedProject;
+      if (index === selectedProject) setRailTarget(index);
+      else selectProject(index);
+    }
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) projectRail.addEventListener(type, finishRailDrag);
+    projectRail.addEventListener('pointerleave', () => { if (drag && !drag.engaged) drag = null; });
+    projectRail.addEventListener('click', event => {
+      if (event.detail && performance.now() < suppressClickUntil) event.stopImmediatePropagation();
+    }, true);
+
+    function selectProject(index, { direction = index > selectedProject ? 1 : -1, animate = true } = {}) {
+      if (index === selectedProject) return;
+      projectTabs[selectedProject].setAttribute('aria-selected', 'false');
+      projectTabs[selectedProject].tabIndex = -1;
+      projectPanels[selectedProject].hidden = true;
+      selectedProject = index;
+      syncGallerySelection(index);
+      projectTabs[index].setAttribute('aria-selected', 'true');
+      projectTabs[index].tabIndex = 0;
+      projectPanels[index].hidden = false;
+      projectCount.textContent = String(index + 1).padStart(2, '0') + ' / ' + String(projectTabs.length).padStart(2, '0');
+      if (animate) runProjectTransition(projectPanels[index], direction);
+    }
+
+    function stepProject(direction) {
+      selectProject((selectedProject + direction + projectTabs.length) % projectTabs.length, { direction });
+    }
+
+    for (const [index, tab] of projectTabs.entries()) {
+      tab.addEventListener('click', () => {
+        selectProject(index);
+        projectPanels[index].focus({ preventScroll: true });
+        projectDetails.scrollIntoView({ behavior: reduceMotion.matches ? 'instant' : 'smooth', block: 'start' });
+      });
+    }
+    document.querySelector('#case-prev').addEventListener('click', () => stepProject(-1));
+    document.querySelector('#case-next').addEventListener('click', () => stepProject(1));
+    projectRail.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') stepProject(-1);
+      else if (event.key === 'ArrowRight') stepProject(1);
+      else if (event.key === 'Home') selectProject(0);
+      else if (event.key === 'End') selectProject(projectTabs.length - 1);
+      else return;
+      event.preventDefault();
+      projectTabs[selectedProject].focus();
+    });
+
+    projectDetails.addEventListener('touchstart', event => {
+      if (event.touches.length !== 1 || !event.target.closest('.exhibit') || event.target.closest('button, a')) {
+        swipeStart = null;
+        return;
+      }
+      const { clientX, clientY } = event.touches[0];
+      swipeStart = [clientX, clientY];
+    }, { passive: true });
+    projectDetails.addEventListener('touchcancel', () => { swipeStart = null; });
+    projectDetails.addEventListener('touchend', event => {
+      if (!swipeStart || !event.changedTouches.length) return;
+      const { clientX, clientY } = event.changedTouches[0];
+      const dx = clientX - swipeStart[0];
+      const dy = clientY - swipeStart[1];
+      swipeStart = null;
+      if (Math.abs(dx) >= 58 && Math.abs(dx) > Math.abs(dy) * 1.4) stepProject(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    function showProjectAnchor() {
+      const index = projectPanels.findIndex(panel => location.hash === '#mo-ta-' + panel.dataset.case);
+      if (index < 0 || index === selectedProject) return;
+      selectProject(index, { animate: false });
+      document.getElementById(location.hash.slice(1)).scrollIntoView({ behavior: 'instant' });
+    }
+    window.addEventListener('hashchange', showProjectAnchor);
+    showProjectAnchor();
   </script>
 </body>
 </html>
