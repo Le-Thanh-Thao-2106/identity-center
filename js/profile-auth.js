@@ -14,7 +14,8 @@ const profileRecovery = document.getElementById("auth-recovery");
 const profileAuthStatus = document.getElementById("auth-result");
 const profileModes = [...profileAuth.querySelectorAll("[data-auth-mode]")];
 const profileProjects = {
-    da1: "Iris-SVM", da2: "BreastCare SVM", da3: "Dự báo PM2.5" };
+    da1: "Iris-SVM", da2: "BreastCare SVM", da3: "Dự báo PM2.5",
+};
 let profileMode;
 let profileOpener;
 let profileProjectName;
@@ -98,13 +99,6 @@ function openProfileAuth(mode, opener, projectName) {
 for (const trigger of document.querySelectorAll("[data-auth]")) {
     trigger.addEventListener("click", () => openProfileAuth(trigger.dataset.auth, trigger));
 }
-for (const link of document.querySelectorAll(".launch")) {
-    link.addEventListener("click", (event) => {
-        if (portalToken() || event.defaultPrevented) return;
-        event.preventDefault();
-        openProfileAuth("login", link, profileProjects[link.dataset.project]);
-    });
-}
 for (const button of profileModes) {
     button.addEventListener("click", () => {
         if (button.dataset.authMode !== profileMode) setProfileAuthMode(button.dataset.authMode);
@@ -117,7 +111,8 @@ profileAuth.addEventListener("close", () => {
     profileForm.reset();
     clearProfilePasswords();
     setProfileAuthBusy(false);
-    if (!portalToken() && appHandoff()) clearLaunch();
+    const attempt = appHandoff();
+    if (attempt && !hasHandoffLogin(attempt, portalToken())) clearLaunch();
     if (!document.getElementById("appConsent").open) {
         const focusTarget = profileOpener?.hidden
             ? document.getElementById("logoutButton")
@@ -176,6 +171,7 @@ profileForm.addEventListener("submit", async (event) => {
         if (!HANDOFF_VALUE.test(token)) throw new Error("Dịch vụ chưa cấp phiên Identity Center.");
         sessionStorage.setItem(PORTAL_SESSION_KEY, token);
         savePortalProfile(data.profile, token);
+        recordHandoffLogin(appHandoff(), token);
     } catch (error) {
         token = null;
         if (profileRequest === request) {
@@ -195,9 +191,6 @@ profileForm.addEventListener("submit", async (event) => {
     }
 
     if (!token) return;
-    const handoff = appHandoff();
-    const destination = profileOpener?.matches(".launch") ? profileOpener : null;
     profileAuth.close();
     await showPortal();
-    if (!handoff && destination && portalToken() === token) destination.click();
 });

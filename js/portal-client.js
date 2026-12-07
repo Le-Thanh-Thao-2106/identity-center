@@ -6,6 +6,7 @@ const DA3_WEB = "https://da3-beijing-forecast.onrender.com";
 const DA3_LOCAL_WEB = "http://127.0.0.1:8100";
 const PORTAL_SESSION_KEY = "identity_portal_token";
 const PORTAL_PROFILE_KEY = "identity_verified_profile";
+const PORTAL_HANDOFF_LOGIN_KEY = "identity_handoff_login";
 const PORTAL_REQUEST_TIMEOUT_MS = 65000;
 const PORTAL_PROFILE_MAX_AGE_MS = 5 * 60 * 1000;
 const HANDOFF_VALUE = /^[A-Za-z0-9_-]{43}$/;
@@ -35,6 +36,27 @@ function handoffQuery(attempt) {
 
 function portalToken() {
     return sessionStorage.getItem(PORTAL_SESSION_KEY);
+}
+
+function recordHandoffLogin(attempt, token) {
+    if (!attempt) return;
+    sessionStorage.setItem(PORTAL_HANDOFF_LOGIN_KEY, JSON.stringify({
+        state: attempt.state, token, expiresAt: Date.now() + 10 * 60 * 1000,
+    }));
+}
+
+function hasHandoffLogin(attempt, token) {
+    if (!attempt || !token) return false;
+    try {
+        const proof = JSON.parse(sessionStorage.getItem(PORTAL_HANDOFF_LOGIN_KEY));
+        return proof?.state === attempt.state && proof.token === token && proof.expiresAt > Date.now();
+    } catch {
+        return false;
+    }
+}
+
+function forgetHandoffLogin() {
+    sessionStorage.removeItem(PORTAL_HANDOFF_LOGIN_KEY);
 }
 
 function readPortalProfile() {
@@ -97,6 +119,7 @@ async function endPortalSession() {
     const token = portalToken();
     sessionStorage.removeItem(PORTAL_SESSION_KEY);
     sessionStorage.removeItem(PORTAL_PROFILE_KEY);
+    forgetHandoffLogin();
     if (!token) return;
 
     try {

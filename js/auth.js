@@ -168,7 +168,8 @@ for (const panel of panels) {
             sessionStorage.setItem(PORTAL_SESSION_KEY, result.portal_token);
             savePortalProfile(result.profile, result.portal_token);
             const attempt = appHandoff();
-            location.replace(attempt?.app === "da3" ? "/" : `/${handoffQuery(attempt)}`);
+            recordHandoffLogin(attempt, result.portal_token);
+            location.replace(`/${handoffQuery(attempt)}`);
         } catch (error) {
             if (pendingRequest === request) {
                 showAuthMessage(

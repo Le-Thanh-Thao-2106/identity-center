@@ -9,7 +9,7 @@ const consentButtons = [...consent.querySelectorAll("button[data-decision]")];
 const openDa1 = document.getElementById("openDa1");
 openDa1.href = DA1_WEB + "/auth/launch";
 const openDa3 = document.getElementById("openDa3");
-const da3Entry = openDa3.href;
+openDa3.href = new URL("/auth/launch", openDa3.href).href;
 let launchPending = false;
 
 function showHubMessage(message, error = false) {
@@ -19,11 +19,11 @@ function showHubMessage(message, error = false) {
 }
 
 function clearLaunch() {
+    forgetHandoffLogin();
     history.replaceState(null, "", "/");
 }
 
 function showGuest() {
-    openDa3.href = da3Entry;
     portalAccount.hidden = true;
     logoutButton.hidden = true;
     loginLink.hidden = registerLink.hidden = false;
@@ -31,7 +31,6 @@ function showGuest() {
 }
 
 function showPortalProfile(profile) {
-    openDa3.href = new URL("/auth/launch", da3Entry).href;
     const name = profile.full_name || profile.email || "Người dùng";
     document.getElementById("accountName").textContent = name;
     document.getElementById("accountAvatar").textContent =
@@ -50,7 +49,7 @@ function showPortalError(error) {
         showGuest();
         if (attempt) {
             if (consent.open) consent.close();
-            openProfileAuth("login", loginLink, attempt.app === "da3" ? "Dự báo PM2.5" : "BreastCare SVM");
+            openProfileAuth("login", loginLink, projectNameForHandoff(attempt));
         } else {
             showHubMessage("Phiên đã hết hạn. Bạn có thể đăng nhập lại để mở dự án.");
         }
@@ -72,8 +71,8 @@ function showPortalError(error) {
 }
 
 async function finishLaunch(attempt, decision) {
-    if (!attempt || launchPending) return;
     const token = portalToken();
+    if (!hasHandoffLogin(attempt, token) || launchPending) return;
     launchPending = true;
     consentButtons.forEach((button) => (button.disabled = true));
     const isDa1 = attempt.app === "da1";
@@ -108,6 +107,7 @@ async function finishLaunch(attempt, decision) {
                 state: attempt.state,
             });
             const callback = isBreastCare ? BREASTCARE_WEB + "/launch.html" : attempt.origin + "/auth/callback";
+            forgetHandoffLogin();
             location.replace(`${callback}#${result}`);
             return;
         }
@@ -144,15 +144,18 @@ async function finishLaunch(attempt, decision) {
     }
 }
 
+function projectNameForHandoff(attempt) {
+    return profileProjects[attempt.app === "breastcare" ? "da2" : attempt.app];
+}
+
 async function showPortal() {
     const token = portalToken();
     const attempt = appHandoff();
-    if (!token) {
-        if (attempt) {
-            openProfileAuth("login", loginLink, attempt.app === "da3" ? "Dự báo PM2.5" : "BreastCare SVM");
-        }
+    if (attempt && !hasHandoffLogin(attempt, token)) {
+        openProfileAuth("login", loginLink, projectNameForHandoff(attempt));
         return;
     }
+    if (!token) return;
 
     if (attempt) {
         const cached = readPortalProfile();
