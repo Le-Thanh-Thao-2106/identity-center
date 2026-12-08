@@ -112,7 +112,7 @@ profileAuth.addEventListener("close", () => {
     clearProfilePasswords();
     setProfileAuthBusy(false);
     const attempt = appHandoff();
-    if (attempt && !hasHandoffLogin(attempt, portalToken())) clearLaunch();
+    if (attempt && !portalToken()) clearLaunch();
     if (!document.getElementById("appConsent").open) {
         const focusTarget = profileOpener?.hidden
             ? document.getElementById("logoutButton")
@@ -171,7 +171,6 @@ profileForm.addEventListener("submit", async (event) => {
         if (!HANDOFF_VALUE.test(token)) throw new Error("Dịch vụ chưa cấp phiên Identity Center.");
         sessionStorage.setItem(PORTAL_SESSION_KEY, token);
         savePortalProfile(data.profile, token);
-        recordHandoffLogin(appHandoff(), token);
     } catch (error) {
         token = null;
         if (profileRequest === request) {

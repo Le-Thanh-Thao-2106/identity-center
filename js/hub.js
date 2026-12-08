@@ -19,7 +19,6 @@ function showHubMessage(message, error = false) {
 }
 
 function clearLaunch() {
-    forgetHandoffLogin();
     history.replaceState(null, "", "/");
 }
 
@@ -72,7 +71,7 @@ function showPortalError(error) {
 
 async function finishLaunch(attempt, decision) {
     const token = portalToken();
-    if (!hasHandoffLogin(attempt, token) || launchPending) return;
+    if (!attempt || !token || launchPending) return;
     launchPending = true;
     consentButtons.forEach((button) => (button.disabled = true));
     const isDa1 = attempt.app === "da1";
@@ -107,7 +106,6 @@ async function finishLaunch(attempt, decision) {
                 state: attempt.state,
             });
             const callback = isBreastCare ? BREASTCARE_WEB + "/launch.html" : attempt.origin + "/auth/callback";
-            forgetHandoffLogin();
             location.replace(`${callback}#${result}`);
             return;
         }
@@ -151,7 +149,7 @@ function projectNameForHandoff(attempt) {
 async function showPortal() {
     const token = portalToken();
     const attempt = appHandoff();
-    if (attempt && !hasHandoffLogin(attempt, token)) {
+    if (attempt && !token) {
         openProfileAuth("login", loginLink, projectNameForHandoff(attempt));
         return;
     }

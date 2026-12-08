@@ -168,7 +168,6 @@ for (const panel of panels) {
             sessionStorage.setItem(PORTAL_SESSION_KEY, result.portal_token);
             savePortalProfile(result.profile, result.portal_token);
             const attempt = appHandoff();
-            recordHandoffLogin(attempt, result.portal_token);
             location.replace(`/${handoffQuery(attempt)}`);
         } catch (error) {
             if (pendingRequest === request) {
@@ -204,7 +203,6 @@ function prepareAuthForm() {
         link.href = authRoute(link.dataset.changeMode);
     });
 
-    void endPortalSession();
     if (registered && stage.dataset.mode === "login") {
         showAuthMessage(activePanel(), "Tạo tài khoản thành công. Vui lòng đăng nhập.");
     }
