@@ -17,12 +17,15 @@ function appHandoff() {
     const codeChallenge = params.get("code_challenge");
     if (!state || !codeChallenge || !HANDOFF_VALUE.test(state) || !HANDOFF_VALUE.test(codeChallenge)) return null;
     const prompt = params.get("prompt") === "login" ? "login" : undefined;
-    if (app === "breastcare") return { app, state, codeChallenge, prompt };
+
+    const reauthAfter = params.get("reauth_after");
+    const after = prompt && /^[0-9]{13}$/.test(reauthAfter ?? "") ? reauthAfter : undefined;
+    if (app === "breastcare") return { app, state, codeChallenge, prompt, after };
     const origin = params.get("origin");
     if (app === "da1" && [DA1_WEB, DA1_LOCAL_WEB].includes(origin)) {
         return { app, state, codeChallenge, origin, prompt: params.get("prompt") === "login" ? "login" : undefined };
     }
-    if (app === "da3" && [DA3_WEB, DA3_LOCAL_WEB].includes(origin)) return { app, state, codeChallenge, origin, prompt };
+    if (app === "da3" && [DA3_WEB, DA3_LOCAL_WEB].includes(origin)) return { app, state, codeChallenge, origin, prompt, after };
     return null;
 }
 
@@ -34,11 +37,40 @@ function handoffQuery(attempt) {
         code_challenge: attempt.codeChallenge,
         ...(attempt.origin ? { origin: attempt.origin } : {}),
         ...(attempt.prompt ? { prompt: attempt.prompt } : {}),
+        ...(attempt.after ? { reauth_after: attempt.after } : {}),
     })}`;
 }
 
 function portalToken() {
     return sessionStorage.getItem(PORTAL_SESSION_KEY);
+}
+
+const portalTabs = typeof BroadcastChannel === "function" ? new BroadcastChannel("identity-session") : null;
+portalTabs?.addEventListener("message", ({ data }) => {
+    const token = portalToken();
+    if (data?.type === "request" && typeof data.id === "string" && token) {
+        portalTabs.postMessage({ type: "response", id: data.id, token });
+    }
+});
+
+function recoverPortalSession() {
+    if (!portalTabs || portalToken()) return Promise.resolve();
+    const id = crypto.randomUUID();
+    return new Promise(resolve => {
+        function finish() {
+            portalTabs.removeEventListener("message", receive);
+            clearTimeout(timeout);
+            resolve();
+        }
+        function receive({ data }) {
+            if (data?.type !== "response" || data.id !== id || !HANDOFF_VALUE.test(data.token ?? "")) return;
+            if (!portalToken()) sessionStorage.setItem(PORTAL_SESSION_KEY, data.token);
+            finish();
+        }
+        const timeout = setTimeout(finish, 400);
+        portalTabs.addEventListener("message", receive);
+        portalTabs.postMessage({ type: "request", id });
+    });
 }
 
 function readPortalProfile() {

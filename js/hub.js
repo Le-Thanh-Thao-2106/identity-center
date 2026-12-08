@@ -150,8 +150,21 @@ function projectNameForHandoff(attempt) {
 }
 
 async function showPortal() {
-    const token = portalToken();
     const attempt = appHandoff();
+    if (attempt?.app === "breastcare" || attempt?.app === "da3") await recoverPortalSession();
+    const token = portalToken();
+    if (token && attempt?.after && handoffNeedsCredentials(attempt)) {
+        try {
+            const profile = await portalRequest("portal/profile", { token, signal: AbortSignal.timeout(12000) });
+            if (token !== portalToken()) return;
+            if (profile.authenticated_at_ms > Number(attempt.after)) {
+                refreshedHandoffState = attempt.state;
+                savePortalProfile(profile, token);
+            }
+        } catch {
+            // Explicit reauthentication still works if the previous session cannot be verified.
+        }
+    }
     if (attempt && (!token || handoffNeedsCredentials(attempt))) {
         showGuest();
         openProfileAuth("login", loginLink, projectNameForHandoff(attempt));
