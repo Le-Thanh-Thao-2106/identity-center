@@ -18,7 +18,9 @@ function appHandoff() {
     if (!state || !codeChallenge || !HANDOFF_VALUE.test(state) || !HANDOFF_VALUE.test(codeChallenge)) return null;
     if (app === "breastcare") return { app, state, codeChallenge };
     const origin = params.get("origin");
-    if (app === "da1" && [DA1_WEB, DA1_LOCAL_WEB].includes(origin)) return { app, state, codeChallenge, origin };
+    if (app === "da1" && [DA1_WEB, DA1_LOCAL_WEB].includes(origin)) {
+        return { app, state, codeChallenge, origin, prompt: params.get("prompt") === "login" ? "login" : undefined };
+    }
     if (app === "da3" && [DA3_WEB, DA3_LOCAL_WEB].includes(origin)) return { app, state, codeChallenge, origin };
     return null;
 }
@@ -30,6 +32,7 @@ function handoffQuery(attempt) {
         state: attempt.state,
         code_challenge: attempt.codeChallenge,
         ...(attempt.origin ? { origin: attempt.origin } : {}),
+        ...(attempt.prompt ? { prompt: attempt.prompt } : {}),
     })}`;
 }
 

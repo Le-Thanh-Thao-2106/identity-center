@@ -77,7 +77,9 @@ function setProfileAuthMode(mode) {
     }
     profileRecovery.hidden = registering;
     profilePassword.minLength = registering ? 8 : 1;
-    profilePassword.autocomplete = registering ? "new-password" : "current-password";
+    const freshLogin = appHandoff()?.prompt === "login";
+    profileEmail.autocomplete = freshLogin ? "off" : "username";
+    profilePassword.autocomplete = registering || freshLogin ? "new-password" : "current-password";
     profilePassword.placeholder = registering ? "Ít nhất 8 ký tự" : "Nhập mật khẩu";
     clearProfilePasswords();
     showProfileAuthStatus();
@@ -112,7 +114,7 @@ profileAuth.addEventListener("close", () => {
     clearProfilePasswords();
     setProfileAuthBusy(false);
     const attempt = appHandoff();
-    if (attempt && !portalToken()) clearLaunch();
+    if (attempt && (!portalToken() || handoffNeedsCredentials(attempt))) clearLaunch();
     if (!document.getElementById("appConsent").open) {
         const focusTarget = profileOpener?.hidden
             ? document.getElementById("logoutButton")
@@ -171,6 +173,8 @@ profileForm.addEventListener("submit", async (event) => {
         if (!HANDOFF_VALUE.test(token)) throw new Error("Dịch vụ chưa cấp phiên Identity Center.");
         sessionStorage.setItem(PORTAL_SESSION_KEY, token);
         savePortalProfile(data.profile, token);
+        const attempt = appHandoff();
+        if (attempt?.prompt === "login") refreshedHandoffState = attempt.state;
     } catch (error) {
         token = null;
         if (profileRequest === request) {

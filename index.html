@@ -7,9 +7,9 @@
   <meta name="theme-color" content="#eef3df">
   <meta name="description" content="Trang cá nhân và cổng đồ án DA1–DA4 của Lê Thanh Thảo.">
   <title>Lê Thanh Thảo | Identity Center</title>
-  <script src="/js/portal-client.js?v=shared-session-2" defer></script>
-  <script src="/js/profile-auth.js?v=shared-session-2" defer></script>
-  <script src="/js/hub.js?v=shared-session-2" defer></script>
+  <script src="/js/portal-client.js?v=iris-reauth-1" defer></script>
+  <script src="/js/profile-auth.js?v=iris-reauth-1" defer></script>
+  <script src="/js/hub.js?v=iris-reauth-1" defer></script>
   <script>
     try {
       if (localStorage.getItem('identity-center-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
@@ -522,6 +522,11 @@
     #tab-da3 {--poster:#c3b6ff;--poster-top:#403467}
     #tab-da4 {--poster:#f3bdad;--poster-top:#5d3f52}
     .poster-art {width:100%;height:100%;min-height:0;color:var(--poster)}
+    .iris-poster {width:86%;justify-self:center;aspect-ratio:1.5;object-fit:cover;border-radius:10px;border:1px solid #a9dcff65}
+    .iris-species {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+    .iris-species figure {min-width:0;overflow:hidden;margin:0;border:1px solid #aecbff32;border-radius:8px;background:#0a1526}
+    .iris-species img {display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+    .iris-species figcaption {padding:5px 2px;text-align:center;color:#e8eaf9;font-size:clamp(9px,1.2vw,12px)}
     .gallery-caption {border-top:1px solid #a0b9d94d;padding-top:13px;min-height:52px}
     .gallery-title {margin:0;font:600 clamp(17px,3vw,38px)/1.1 ui-monospace,Consolas,monospace;letter-spacing:-.045em}
     .gallery-progress {position:relative;width:clamp(38px,12%,130px);height:1px;background:#b6cbe97a;margin:0 5px;flex:none}
@@ -699,7 +704,7 @@
           <div class="project-tabs" role="tablist" aria-label="Chọn dự án">
             <button class="project-tab" type="button" id="tab-da1" role="tab" aria-controls="detail-da1" aria-selected="false" tabindex="-1">
               <span>DA1</span>
-              <svg class="poster-art" viewBox="0 0 160 108" fill="none" stroke="currentColor" aria-hidden="true"><rect x="27" y="19" width="106" height="70" rx="9"/><path d="M27 37h106M46 55h44m-44 14h66m-66 9h51"/></svg>
+              <img class="poster-art iris-poster" src="/images/iris-versicolor.jpg" alt="" width="480" height="320" loading="lazy">
               <strong>Iris-SVM</strong>
             </button>
             <button class="project-tab" type="button" id="tab-da2" role="tab" aria-controls="detail-da2" aria-selected="true">
@@ -733,7 +738,14 @@
                   <a class="button case-jump" href="#mo-ta-da1">Đọc mô tả <span aria-hidden="true">↓</span></a>
                 </div>
               </div>
-              <div class="exhibit-art" aria-hidden="true"><div class="case-outline">DA1</div>
+              <div class="exhibit-art">
+                <div class="case-visual"><header><span>Ba loài hoa Iris</span><span class="display-dots" aria-hidden="true"></span></header>
+                  <div class="iris-species">
+                    <figure><img src="/images/iris-setosa.jpg" alt="" width="480" height="320" loading="lazy"><figcaption>Setosa</figcaption></figure>
+                    <figure><img src="/images/iris-versicolor.jpg" alt="" width="480" height="320" loading="lazy"><figcaption>Versicolor</figcaption></figure>
+                    <figure><img src="/images/iris-virginica.jpg" alt="" width="480" height="320" loading="lazy"><figcaption>Virginica</figcaption></figure>
+                  </div>
+                </div>
               </div>
             </div>
             <div class="case-body">

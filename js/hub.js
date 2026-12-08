@@ -11,6 +11,11 @@ openDa1.href = DA1_WEB + "/auth/launch";
 const openDa3 = document.getElementById("openDa3");
 openDa3.href = new URL("/auth/launch", openDa3.href).href;
 let launchPending = false;
+let refreshedHandoffState;
+
+function handoffNeedsCredentials(attempt) {
+    return attempt?.prompt === "login" && attempt.state !== refreshedHandoffState;
+}
 
 function showHubMessage(message, error = false) {
     hubMessage.textContent = message;
@@ -47,6 +52,7 @@ function showPortalError(error) {
         void endPortalSession();
         showGuest();
         if (attempt) {
+            refreshedHandoffState = undefined;
             if (consent.open) consent.close();
             openProfileAuth("login", loginLink, projectNameForHandoff(attempt));
         } else {
@@ -71,7 +77,7 @@ function showPortalError(error) {
 
 async function finishLaunch(attempt, decision) {
     const token = portalToken();
-    if (!attempt || !token || launchPending) return;
+    if (!attempt || !token || launchPending || handoffNeedsCredentials(attempt)) return;
     launchPending = true;
     consentButtons.forEach((button) => (button.disabled = true));
     const isDa1 = attempt.app === "da1";
@@ -149,7 +155,7 @@ function projectNameForHandoff(attempt) {
 async function showPortal() {
     const token = portalToken();
     const attempt = appHandoff();
-    if (attempt && !token) {
+    if (attempt && (!token || handoffNeedsCredentials(attempt))) {
         openProfileAuth("login", loginLink, projectNameForHandoff(attempt));
         return;
     }
