@@ -31,7 +31,6 @@ function showGuest() {
     portalAccount.hidden = true;
     logoutButton.hidden = true;
     loginLink.hidden = registerLink.hidden = false;
-    openBreastCare.textContent = "Mở BreastCare";
 }
 
 function showPortalProfile(profile) {
@@ -42,8 +41,6 @@ function showPortalProfile(profile) {
     portalAccount.hidden = false;
     logoutButton.hidden = false;
     loginLink.hidden = registerLink.hidden = true;
-    openBreastCare.textContent =
-        profile.permissions?.breastcare === false ? "Cấp quyền để mở BreastCare" : "Mở BreastCare";
 }
 
 function showPortalError(error) {
@@ -156,6 +153,7 @@ async function showPortal() {
     const token = portalToken();
     const attempt = appHandoff();
     if (attempt && (!token || handoffNeedsCredentials(attempt))) {
+        showGuest();
         openProfileAuth("login", loginLink, projectNameForHandoff(attempt));
         return;
     }

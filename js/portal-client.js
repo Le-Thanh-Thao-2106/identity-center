@@ -16,12 +16,13 @@ function appHandoff() {
     const state = params.get("state");
     const codeChallenge = params.get("code_challenge");
     if (!state || !codeChallenge || !HANDOFF_VALUE.test(state) || !HANDOFF_VALUE.test(codeChallenge)) return null;
-    if (app === "breastcare") return { app, state, codeChallenge };
+    const prompt = params.get("prompt") === "login" ? "login" : undefined;
+    if (app === "breastcare") return { app, state, codeChallenge, prompt };
     const origin = params.get("origin");
     if (app === "da1" && [DA1_WEB, DA1_LOCAL_WEB].includes(origin)) {
         return { app, state, codeChallenge, origin, prompt: params.get("prompt") === "login" ? "login" : undefined };
     }
-    if (app === "da3" && [DA3_WEB, DA3_LOCAL_WEB].includes(origin)) return { app, state, codeChallenge, origin };
+    if (app === "da3" && [DA3_WEB, DA3_LOCAL_WEB].includes(origin)) return { app, state, codeChallenge, origin, prompt };
     return null;
 }
 

@@ -7,9 +7,9 @@
   <meta name="theme-color" content="#eef3df">
   <meta name="description" content="Trang cá nhân và cổng đồ án DA1–DA4 của Lê Thanh Thảo.">
   <title>Lê Thanh Thảo | Identity Center</title>
-  <script src="/js/portal-client.js?v=iris-reauth-1" defer></script>
-  <script src="/js/profile-auth.js?v=iris-reauth-1" defer></script>
-  <script src="/js/hub.js?v=iris-reauth-1" defer></script>
+  <script src="/js/portal-client.js?v=project-exit-1" defer></script>
+  <script src="/js/profile-auth.js?v=project-exit-1" defer></script>
+  <script src="/js/hub.js?v=project-exit-1" defer></script>
   <script>
     try {
       if (localStorage.getItem('identity-center-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
@@ -517,16 +517,15 @@
     .gallery .project-tab:focus-visible {outline:2px solid white;outline-offset:-4px}
     .gallery .project-tab span {color:var(--poster);font-family:ui-monospace,Consolas,monospace}
     .gallery .project-tab strong {color:#f5faff;margin:0;font-size:clamp(13px,1.55vw,21px)}
+    .project-poster-photo {display:block;width:100%;height:100%;min-height:0;object-fit:cover;border:1px solid color-mix(in srgb,var(--poster) 50%,transparent);border-radius:10px}
+    .case-photo {margin:0}
+    .case-photo-heading {display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;font-weight:650;letter-spacing:.09em;text-transform:uppercase}
+    .case-photo img {display:block;width:100%;height:auto;aspect-ratio:16/10;margin-top:10px;object-fit:cover;border:1px solid #aacbec32;border-radius:8px}
     #tab-da1 {--poster:#8dd9f7;--poster-top:#214b66}
     #tab-da2 {--poster:#9eead0;--poster-top:#225750}
     #tab-da3 {--poster:#c3b6ff;--poster-top:#403467}
     #tab-da4 {--poster:#f3bdad;--poster-top:#5d3f52}
     .poster-art {width:100%;height:100%;min-height:0;color:var(--poster)}
-    .iris-poster {width:86%;justify-self:center;aspect-ratio:1.5;object-fit:cover;border-radius:10px;border:1px solid #a9dcff65}
-    .iris-species {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
-    .iris-species figure {min-width:0;overflow:hidden;margin:0;border:1px solid #aecbff32;border-radius:8px;background:#0a1526}
-    .iris-species img {display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
-    .iris-species figcaption {padding:5px 2px;text-align:center;color:#e8eaf9;font-size:clamp(9px,1.2vw,12px)}
     .gallery-caption {border-top:1px solid #a0b9d94d;padding-top:13px;min-height:52px}
     .gallery-title {margin:0;font:600 clamp(17px,3vw,38px)/1.1 ui-monospace,Consolas,monospace;letter-spacing:-.045em}
     .gallery-progress {position:relative;width:clamp(38px,12%,130px);height:1px;background:#b6cbe97a;margin:0 5px;flex:none}
@@ -704,17 +703,17 @@
           <div class="project-tabs" role="tablist" aria-label="Chọn dự án">
             <button class="project-tab" type="button" id="tab-da1" role="tab" aria-controls="detail-da1" aria-selected="false" tabindex="-1">
               <span>DA1</span>
-              <img class="poster-art iris-poster" src="/images/iris-versicolor.jpg" alt="" width="480" height="320" loading="lazy">
+              <img class="poster-art project-poster-photo" src="/images/iris-versicolor.jpg" alt="" width="480" height="320" loading="lazy">
               <strong>Iris-SVM</strong>
             </button>
             <button class="project-tab" type="button" id="tab-da2" role="tab" aria-controls="detail-da2" aria-selected="true">
               <span>DA2</span>
-              <svg class="poster-art" viewBox="0 0 160 108" fill="none" stroke="currentColor" aria-hidden="true"><path d="M21 90V21m0 69h118M39 81l84-65" opacity=".6"/><g fill="currentColor"><circle cx="49" cy="40" r="5"/><circle cx="67" cy="31" r="5"/><circle cx="45" cy="63" r="5"/><circle cx="72" cy="51" r="5"/></g><g fill="#c3b6ff" stroke="none"><circle cx="98" cy="69" r="5"/><circle cx="118" cy="59" r="5"/><circle cx="109" cy="82" r="5"/><circle cx="132" cy="44" r="5"/></g></svg>
+              <img class="poster-art project-poster-photo" src="/images/breastcare-project.webp" alt="" width="1672" height="941" loading="lazy">
               <strong>BreastCare SVM</strong>
             </button>
             <button class="project-tab" type="button" id="tab-da3" role="tab" aria-controls="detail-da3" aria-selected="false" tabindex="-1">
               <span>DA3</span>
-              <svg class="poster-art" viewBox="0 0 160 108" fill="none" stroke="currentColor" aria-hidden="true"><path d="M18 29h123M18 49h123M18 69h123M18 89h123" opacity=".24"/><path d="m20 80 16-12 17 3 18-22 16 12 17-31 16 7 19-18" stroke-width="2"/><path d="m104 30 16 7 19-18" stroke="white" stroke-dasharray="3 4"/></svg>
+              <img class="poster-art project-poster-photo" src="/images/beijing-project.webp" alt="" width="1672" height="941" loading="lazy">
               <strong>Dự báo PM2.5</strong>
             </button>
             <button class="project-tab" type="button" id="tab-da4" role="tab" aria-controls="detail-da4" aria-selected="false" tabindex="-1">
@@ -734,18 +733,15 @@
                 <h3>Iris-SVM</h3>
                 <p class="exhibit-summary">Nhận diện ba loài hoa Iris từ bốn số đo đài và cánh hoa.</p>
                 <div class="exhibit-actions">
-                  <a id="openDa1" class="button case-open launch" data-project="da1" href="https://iris-svm-final-1.onrender.com/auth/launch">Mở Iris-SVM <span aria-hidden="true">↗</span></a>
+                  <a id="openDa1" class="button case-open launch" data-project="da1" href="https://iris-svm-final-1.onrender.com/auth/launch">Xem ứng dụng <span aria-hidden="true">↗</span></a>
                   <a class="button case-jump" href="#mo-ta-da1">Đọc mô tả <span aria-hidden="true">↓</span></a>
                 </div>
               </div>
               <div class="exhibit-art">
-                <div class="case-visual"><header><span>Ba loài hoa Iris</span><span class="display-dots" aria-hidden="true"></span></header>
-                  <div class="iris-species">
-                    <figure><img src="/images/iris-setosa.jpg" alt="" width="480" height="320" loading="lazy"><figcaption>Setosa</figcaption></figure>
-                    <figure><img src="/images/iris-versicolor.jpg" alt="" width="480" height="320" loading="lazy"><figcaption>Versicolor</figcaption></figure>
-                    <figure><img src="/images/iris-virginica.jpg" alt="" width="480" height="320" loading="lazy"><figcaption>Virginica</figcaption></figure>
-                  </div>
-                </div>
+                <figure class="case-visual case-photo">
+                  <div class="case-photo-heading"><span>Iris-SVM</span><span class="display-dots" aria-hidden="true"></span></div>
+                  <img src="/images/iris-versicolor.jpg" alt="Hoa diên vĩ Versicolor" width="480" height="320" loading="lazy">
+                </figure>
               </div>
             </div>
             <div class="case-body">
@@ -792,14 +788,11 @@
                   <a class="button case-jump" href="#mo-ta-da2">Đọc mô tả <span aria-hidden="true">↓</span></a>
                 </div>
               </div>
-              <div class="exhibit-art" aria-hidden="true">
-                <div class="case-visual"><header><span>BreastCare SVM</span><span class="display-dots"></span></header>
-                  <svg viewBox="0 0 348 176" fill="none"><path d="M24 26v130h310M25 58h308M25 89h308M25 119h308" fill="none" stroke="#bed5ed" stroke-opacity=".15"/>
-<path d="M77 146 269 32m-170 123L292 41M55 136 247 23" fill="none" stroke="#a8edd6" stroke-opacity=".7" stroke-dasharray="5 6"/>
-<g fill="#b2f0d3"><circle cx="90" cy="72" r="5"/><circle cx="118" cy="54" r="6"/><circle cx="140" cy="75" r="5"/><circle cx="158" cy="43" r="5"/><circle cx="183" cy="61" r="5"/><circle cx="103" cy="101" r="5"/></g>
-<g fill="#b3a6fa"><circle cx="192" cy="133" r="5"/><circle cx="225" cy="119" r="6"/><circle cx="254" cy="138" r="5"/><circle cx="272" cy="104" r="5"/><circle cx="292" cy="123" r="5"/><circle cx="308" cy="86" r="5"/></g></svg>
-                  <p>Minh họa phân lớp SVM</p>
-                </div>
+              <div class="exhibit-art">
+                <figure class="case-visual case-photo">
+                  <div class="case-photo-heading"><span>BreastCare SVM</span><span class="display-dots" aria-hidden="true"></span></div>
+                  <img src="/images/breastcare-project.webp" alt="Hai lam kính dưới ánh sáng cửa sổ" width="1672" height="941" loading="lazy">
+                </figure>
               </div>
             </div>
             <div class="case-body">
@@ -840,14 +833,11 @@
                   <a class="button case-jump" href="#mo-ta-da3">Đọc mô tả <span aria-hidden="true">↓</span></a>
                 </div>
               </div>
-              <div class="exhibit-art" aria-hidden="true">
-                <div class="case-visual"><header><span>Dự báo PM2.5</span><span class="display-dots"></span></header>
-                  <svg viewBox="0 0 348 176" fill="none"><path d="M25 26v130h308M25 53h308M25 81h308M25 106h308M25 130h308" fill="none" stroke="#bed5ed" stroke-opacity=".17"/>
-<path d="M26 126l24-12 27 5 22-20 28 11 30-31 26 7 29-36 25 12 26-24 27 12 35-22v128H26Z" fill="#609de8" fill-opacity=".17"/>
-<path d="M26 126l24-12 27 5 22-20 28 11 30-31 26 7 29-36 25 12 26-24 27 12 35-22" fill="none" stroke="#a5d1ff" stroke-width="3" stroke-linejoin="round"/>
-<path d="M26 135l25-11 27 4 23-11 26 6 29-27 28 5 27-27 26 7 27-16 28 14 33-28" fill="none" stroke="#9ae8cf" stroke-width="2" stroke-dasharray="5 5"/></svg>
-                  <p>Minh họa chuỗi quan trắc và dự báo</p>
-                </div>
+              <div class="exhibit-art">
+                <figure class="case-visual case-photo">
+                  <div class="case-photo-heading"><span>Dự báo PM2.5</span><span class="display-dots" aria-hidden="true"></span></div>
+                  <img src="/images/beijing-project.webp" alt="Quang cảnh Bắc Kinh chiều muộn" width="1672" height="941" loading="lazy">
+                </figure>
               </div>
             </div>
             <div class="case-body">
