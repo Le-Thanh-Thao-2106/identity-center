@@ -154,15 +154,27 @@ async function showPortal() {
     if (attempt?.app === "breastcare" || attempt?.app === "da3") await recoverPortalSession();
     const token = portalToken();
     if (token && attempt?.after && handoffNeedsCredentials(attempt)) {
+        showHubMessage("Đang xác minh phiên Identity Center…");
         try {
-            const profile = await portalRequest("portal/profile", { token, signal: AbortSignal.timeout(12000) });
+            const profile = await portalRequest("portal/profile", { token });
             if (token !== portalToken()) return;
+            if (!Number.isSafeInteger(profile.authenticated_at_ms)) {
+                throw new Error("Chưa xác minh được thời điểm đăng nhập.");
+            }
             if (profile.authenticated_at_ms > Number(attempt.after)) {
                 refreshedHandoffState = attempt.state;
                 savePortalProfile(profile, token);
             }
-        } catch {
-            // Explicit reauthentication still works if the previous session cannot be verified.
+            showHubMessage("");
+        } catch (error) {
+            if (token !== portalToken()) return;
+            if (error.status === 401) {
+                showHubMessage("");
+                showPortalError(error);
+            } else {
+                showHubMessage("Chưa xác minh được phiên. Hãy tải lại trang để thử lại.", true);
+            }
+            return;
         }
     }
     if (attempt && (!token || handoffNeedsCredentials(attempt))) {
