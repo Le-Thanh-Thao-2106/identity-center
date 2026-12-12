@@ -7,9 +7,9 @@
   <meta name="theme-color" content="#eef3df">
   <meta name="description" content="Trang cá nhân và cổng đồ án DA1–DA4 của Lê Thanh Thảo.">
   <title>Lê Thanh Thảo | Identity Center</title>
-  <script src="/js/portal-client.js?v=project-exit-2" defer></script>
+  <script src="/js/portal-client.js?v=da4-1" defer></script>
   <script src="/js/profile-auth.js?v=project-exit-1" defer></script>
-  <script src="/js/hub.js?v=verified-reauth-1" defer></script>
+  <script src="/js/hub.js?v=da4-1" defer></script>
   <script>
     try {
       if (localStorage.getItem('identity-center-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
@@ -869,11 +869,11 @@
           <article class="project-panel" data-case="da4" id="detail-da4" role="tabpanel" aria-labelledby="tab-da4" tabindex="0" hidden>
             <div class="exhibit">
               <div class="exhibit-copy">
-                <p class="eyebrow">DA4 · Đang cập nhật</p>
-                <h3>Đồ án 4</h3>
-                <p class="exhibit-summary">Thông tin chính thức của đồ án sẽ được bổ sung vào danh mục.</p>
+                <p class="eyebrow">DA4 · Hệ thống gợi ý phim</p>
+                <h3>MovieMatch</h3>
+                <p class="exhibit-summary">Khám phá phim tương tự từ dữ liệu MovieLens.</p>
                 <div class="exhibit-actions">
-                  <span class="case-pending">Chưa có liên kết ứng dụng.</span>
+                  <a id="openDa4" class="button case-open launch" href="http://127.0.0.1:8000/auth/launch">Mở MovieMatch trên máy này</a>
                 </div>
               </div>
               <div class="exhibit-art" aria-hidden="true"><div class="case-outline">DA4</div>
@@ -882,14 +882,14 @@
             <div class="case-body">
               <section class="case-card" id="mo-ta-da4" aria-labelledby="mo-ta-heading-da4">
                 <h4 id="mo-ta-heading-da4">Mô tả chi tiết</h4>
-                <p>Mục này dành cho phần trình bày bài toán, phương pháp và kết quả của Đồ án 4. Danh mục hiện chưa có tài liệu mô tả hoặc đường dẫn ứng dụng.</p>
+                <p>MovieMatch tính trước độ tương đồng từ đánh giá MovieLens, hỗ trợ phối gu và đồng bộ danh sách phim theo tài khoản.</p>
 
               </section>
               <aside class="case-card" aria-labelledby="thong-tin-da4">
                 <h4 id="thong-tin-da4">Thông tin dự án</h4>
                 <dl class="case-facts">
                   <div><dt>Mã đồ án</dt><dd>DA4</dd></div>
-                  <div><dt>Trạng thái</dt><dd>Chờ bổ sung nội dung và liên kết</dd></div>
+                  <div><dt>Trạng thái</dt><dd>Bản cục bộ</dd></div>
                 </dl>
               </aside>
             </div>

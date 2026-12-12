@@ -10,6 +10,8 @@ const openDa1 = document.getElementById("openDa1");
 openDa1.href = DA1_WEB + "/auth/launch";
 const openDa3 = document.getElementById("openDa3");
 openDa3.href = new URL("/auth/launch", openDa3.href).href;
+const openDa4 = document.getElementById("openDa4");
+openDa4.href = DA4_WEB + "/auth/launch";
 let launchPending = false;
 let refreshedHandoffState;
 
@@ -79,14 +81,15 @@ async function finishLaunch(attempt, decision) {
     consentButtons.forEach((button) => (button.disabled = true));
     const isDa1 = attempt.app === "da1";
     const isDa3 = attempt.app === "da3";
+    const isDa4 = attempt.app === "da4";
     const isBreastCare = attempt.app === "breastcare";
-    const appName = isDa1 ? "Iris-SVM" : isDa3 ? "DA3" : "BreastCare";
-    const launchLink = isDa1 ? openDa1 : isDa3 ? openDa3 : openBreastCare;
+    const appName = isDa1 ? "Iris-SVM" : isDa3 ? "DA3" : isDa4 ? "MovieMatch" : "BreastCare";
+    const launchLink = isDa1 ? openDa1 : isDa3 ? openDa3 : isDa4 ? openDa4 : openBreastCare;
     launchLink.setAttribute("aria-disabled", "true");
     document.getElementById("consentError").hidden = true;
     document.getElementById("consentTitle").textContent = `Cho phép ${appName} truy cập?`;
     document.getElementById("consentDescription").textContent = `${appName} cần mã tài khoản và tên hiển thị của bạn.`;
-    document.getElementById("consentProfile").textContent = isBreastCare ? "Họ tên và email" : "Tên hiển thị";
+    document.getElementById("consentProfile").textContent = isBreastCare || isDa4 ? "Tên hiển thị và email" : "Tên hiển thị";
     if (!consent.open) showHubMessage(`Đang mở ${appName}…`);
 
     try {
@@ -202,7 +205,7 @@ async function showPortal() {
     }
 }
 
-for (const link of [openDa1, openBreastCare, openDa3]) {
+for (const link of [openDa1, openBreastCare, openDa3, openDa4]) {
     link.addEventListener("click", (event) => {
         if (launchPending) event.preventDefault();
     });

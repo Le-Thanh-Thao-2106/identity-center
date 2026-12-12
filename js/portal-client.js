@@ -1,3 +1,5 @@
+const DA4_WEB = "http://127.0.0.1:8000";
+const DA4_LOCAL_WEB = "http://127.0.0.1:8000";
 const BREASTCARE_WEB = "https://breast-cancer-da2.onrender.com";
 const BREASTCARE_API = "https://breast-cancer-da2-api.onrender.com";
 const DA1_WEB = "https://iris-svm-final-1.onrender.com";
@@ -26,6 +28,7 @@ function appHandoff() {
         return { app, state, codeChallenge, origin, prompt: params.get("prompt") === "login" ? "login" : undefined };
     }
     if (app === "da3" && [DA3_WEB, DA3_LOCAL_WEB].includes(origin)) return { app, state, codeChallenge, origin, prompt, after };
+    if (app === "da4" && [DA4_WEB, DA4_LOCAL_WEB].includes(origin)) return { app, state, codeChallenge, origin, prompt, after };
     return null;
 }
 
